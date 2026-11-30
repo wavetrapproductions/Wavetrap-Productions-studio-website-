@@ -512,6 +512,9 @@
   html[data-theme="dark"] #queryError{ color:#ff8f72 !important; }
   html[data-theme="dark"] #bookingError{ color:#ff8f72 !important; }
 
+  /* ---- animated backdrop canvas (ribbons) sits behind everything ---- */
+  #wtBackdrop{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; display:block; }
+
   /* ---- full-page wave field (the flowing background lines) ---- */
   .wave-field{
     position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
@@ -524,23 +527,7 @@
   html[data-theme="dark"] .wave-field path{ opacity:0.55; stroke-width:1.8; }
 </style>
 
-<div class="wave-field" aria-hidden="true">
-  <svg viewBox="0 0 480 2000" preserveAspectRatio="none">
-    <defs>
-      <filter id="waveGlow" x="-50%" y="-50%" width="200%" height="200%">
-        <feGaussianBlur stdDeviation="4" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
-    <path d="M85.0,0 C85.0,20.0 116.9,20.0 116.9,40 C116.9,60.0 139.0,60.0 139.0,80 C139.0,100.0 144.6,100.0 144.6,120 C144.6,140.0 132.1,140.0 132.1,160 C132.1,180.0 105.1,180.0 105.1,200 C105.1,220.0 72.0,220.0 72.0,240 C72.0,260.0 42.9,260.0 42.9,280 C42.9,300.0 26.6,300.0 26.6,320 C26.6,340.0 28.2,340.0 28.2,360 C28.2,380.0 47.1,380.0 47.1,400 C47.1,420.0 77.6,420.0 77.6,440 C77.6,460.0 110.4,460.0 110.4,480 C110.4,500.0 135.4,500.0 135.4,520 C135.4,540.0 145.0,540.0 145.0,560 C145.0,580.0 136.3,580.0 136.3,600 C136.3,620.0 111.9,620.0 111.9,640 C111.9,660.0 79.3,660.0 79.3,680 C79.3,700.0 48.4,700.0 48.4,720 C48.4,740.0 28.8,740.0 28.8,760 C28.8,780.0 26.2,780.0 26.2,800 C26.2,820.0 41.7,820.0 41.7,840 C41.7,860.0 70.4,860.0 70.4,880 C70.4,900.0 103.5,900.0 103.5,920 C103.5,940.0 131.0,940.0 131.0,960 C131.0,980.0 144.4,980.0 144.4,1000 C144.4,1020.0 139.7,1020.0 139.7,1040 C139.7,1060.0 118.3,1060.0 118.3,1080 C118.3,1100.0 86.7,1100.0 86.7,1120 C86.7,1140.0 54.6,1140.0 54.6,1160 C54.6,1180.0 31.7,1180.0 31.7,1200 C31.7,1220.0 25.2,1220.0 25.2,1240 C25.2,1260.0 36.9,1260.0 36.9,1280 C36.9,1300.0 63.3,1300.0 63.3,1320 C63.3,1340.0 96.4,1340.0 96.4,1360 C96.4,1380.0 125.9,1380.0 125.9,1400 C125.9,1420.0 143.0,1420.0 143.0,1440 C143.0,1460.0 142.3,1460.0 142.3,1480 C142.3,1500.0 124.2,1500.0 124.2,1520 C124.2,1540.0 94.0,1540.0 94.0,1560 C94.0,1580.0 61.1,1580.0 61.1,1600 C61.1,1620.0 35.5,1620.0 35.5,1640 C35.5,1660.0 25.1,1660.0 25.1,1680 C25.1,1700.0 32.9,1700.0 32.9,1720 C32.9,1740.0 56.6,1740.0 56.6,1760 C56.6,1780.0 89.0,1780.0 89.0,1800 C89.0,1820.0 120.2,1820.0 120.2,1840 C120.2,1860.0 140.6,1860.0 140.6,1880 C140.6,1900.0 144.1,1900.0 144.1,1920 C144.1,1940.0 129.5,1940.0 129.5,1960 C129.5,1980.0 101.3,1980.0 101.3,2000"/>
-    <path d="M264.3,0 C264.3,20.0 258.7,20.0 258.7,40 C258.7,60.0 233.6,60.0 233.6,80 C233.6,100.0 200.3,100.0 200.3,120 C200.3,140.0 173.5,140.0 173.5,160 C173.5,180.0 165.2,180.0 165.2,200 C165.2,220.0 179.0,220.0 179.0,240 C179.0,260.0 208.9,260.0 208.9,280 C208.9,300.0 241.4,300.0 241.4,320 C241.4,340.0 262.2,340.0 262.2,360 C262.2,380.0 262.0,380.0 262.0,400 C262.0,420.0 240.9,420.0 240.9,440 C240.9,460.0 208.3,460.0 208.3,480 C208.3,500.0 178.6,500.0 178.6,520 C178.6,540.0 165.1,540.0 165.1,560 C165.1,580.0 173.9,580.0 173.9,600 C173.9,620.0 200.9,620.0 200.9,640 C200.9,660.0 234.2,660.0 234.2,680 C234.2,700.0 258.9,700.0 258.9,720 C258.9,740.0 264.2,740.0 264.2,760 C264.2,780.0 247.5,780.0 247.5,800 C247.5,820.0 216.4,820.0 216.4,840 C216.4,860.0 184.7,860.0 184.7,880 C184.7,900.0 166.4,900.0 166.4,920 C166.4,940.0 169.8,940.0 169.8,960 C169.8,980.0 193.3,980.0 193.3,1000 C193.3,1020.0 226.4,1020.0 226.4,1040 C226.4,1060.0 254.5,1060.0 254.5,1080 C254.5,1100.0 265.0,1100.0 265.0,1120 C265.0,1140.0 253.3,1140.0 253.3,1160 C253.3,1180.0 224.5,1180.0 224.5,1200 C224.5,1220.0 191.5,1220.0 191.5,1240 C191.5,1260.0 169.0,1260.0 169.0,1280 C169.0,1300.0 166.9,1300.0 166.9,1320 C166.9,1340.0 186.2,1340.0 186.2,1360 C186.2,1380.0 218.4,1380.0 218.4,1400 C218.4,1420.0 249.0,1420.0 249.0,1440 C249.0,1460.0 264.5,1460.0 264.5,1480 C264.5,1500.0 258.0,1500.0 258.0,1520 C258.0,1540.0 232.3,1540.0 232.3,1560 C232.3,1580.0 199.0,1580.0 199.0,1600 C199.0,1620.0 172.8,1620.0 172.8,1640 C172.8,1660.0 165.3,1660.0 165.3,1680 C165.3,1700.0 180.0,1700.0 180.0,1720 C180.0,1740.0 210.2,1740.0 210.2,1760 C210.2,1780.0 242.6,1780.0 242.6,1800 C242.6,1820.0 262.7,1820.0 262.7,1840 C262.7,1860.0 261.6,1860.0 261.6,1880 C261.6,1900.0 239.7,1900.0 239.7,1920 C239.7,1940.0 206.9,1940.0 206.9,1960 C206.9,1980.0 177.7,1980.0 177.7,2000"/>
-    <path d="M366.1,0 C366.1,20.0 336.2,20.0 336.2,40 C336.2,60.0 305.0,60.0 305.0,80 C305.0,100.0 278.9,100.0 278.9,120 C278.9,140.0 263.1,140.0 263.1,160 C263.1,180.0 260.8,180.0 260.8,200 C260.8,220.0 272.5,220.0 272.5,240 C272.5,260.0 295.8,260.0 295.8,280 C295.8,300.0 326.0,300.0 326.0,320 C326.0,340.0 357.1,340.0 357.1,360 C357.1,380.0 382.6,380.0 382.6,400 C382.6,420.0 397.5,420.0 397.5,440 C397.5,460.0 398.8,460.0 398.8,480 C398.8,500.0 386.2,500.0 386.2,520 C386.2,540.0 362.2,540.0 362.2,560 C362.2,580.0 331.7,580.0 331.7,600 C331.7,620.0 300.9,620.0 300.9,640 C300.9,660.0 276.0,660.0 276.0,680 C276.0,700.0 261.9,700.0 261.9,720 C261.9,740.0 261.7,740.0 261.7,760 C261.7,780.0 275.2,780.0 275.2,800 C275.2,820.0 299.8,820.0 299.8,840 C299.8,860.0 330.5,860.0 330.5,880 C330.5,900.0 361.1,900.0 361.1,920 C361.1,940.0 385.4,940.0 385.4,960 C385.4,980.0 398.6,980.0 398.6,1000 C398.6,1020.0 397.8,1020.0 397.8,1040 C397.8,1060.0 383.4,1060.0 383.4,1080 C383.4,1100.0 358.2,1100.0 358.2,1120 C358.2,1140.0 327.3,1140.0 327.3,1160 C327.3,1180.0 296.9,1180.0 296.9,1200 C296.9,1220.0 273.3,1220.0 273.3,1240 C273.3,1260.0 261.0,1260.0 261.0,1280 C261.0,1300.0 262.8,1300.0 262.8,1320 C262.8,1340.0 278.1,1340.0 278.1,1360 C278.1,1380.0 303.8,1380.0 303.8,1400 C303.8,1420.0 334.9,1420.0 334.9,1440 C334.9,1460.0 365.0,1460.0 365.0,1480 C365.0,1500.0 388.0,1500.0 388.0,1520 C388.0,1540.0 399.3,1540.0 399.3,1560 C399.3,1580.0 396.6,1580.0 396.6,1600 C396.6,1620.0 380.4,1620.0 380.4,1640 C380.4,1660.0 354.1,1660.0 354.1,1680 C354.1,1700.0 322.9,1700.0 322.9,1720 C322.9,1740.0 293.1,1740.0 293.1,1760 C293.1,1780.0 270.8,1780.0 270.8,1800 C270.8,1820.0 260.4,1820.0 260.4,1840 C260.4,1860.0 264.1,1860.0 264.1,1880 C264.1,1900.0 281.1,1900.0 281.1,1920 C281.1,1940.0 308.0,1940.0 308.0,1960 C308.0,1980.0 339.3,1980.0 339.3,2000"/>
-    <path d="M440.8,0 C440.8,20.0 454.8,20.0 454.8,40 C454.8,60.0 446.2,60.0 446.2,80 C446.2,100.0 419.9,100.0 419.9,120 C419.9,140.0 390.7,140.0 390.7,160 C390.7,180.0 375.4,180.0 375.4,200 C375.4,220.0 382.6,220.0 382.6,240 C382.6,260.0 408.2,260.0 408.2,280 C408.2,300.0 437.7,300.0 437.7,320 C437.7,340.0 454.2,340.0 454.2,360 C454.2,380.0 448.5,380.0 448.5,400 C448.5,420.0 423.7,420.0 423.7,440 C423.7,460.0 393.9,460.0 393.9,480 C393.9,500.0 376.2,500.0 376.2,520 C376.2,540.0 380.5,540.0 380.5,560 C380.5,580.0 404.5,580.0 404.5,600 C404.5,620.0 434.4,620.0 434.4,640 C434.4,660.0 453.3,660.0 453.3,680 C453.3,700.0 450.4,700.0 450.4,720 C450.4,740.0 427.4,740.0 427.4,760 C427.4,780.0 397.3,780.0 397.3,800 C397.3,820.0 377.3,820.0 377.3,840 C377.3,860.0 378.7,860.0 378.7,880 C378.7,900.0 400.8,900.0 400.8,920 C400.8,940.0 431.0,940.0 431.0,960 C431.0,980.0 452.0,980.0 452.0,1000 C452.0,1020.0 452.1,1020.0 452.1,1040 C452.1,1060.0 431.0,1060.0 431.0,1080 C431.0,1100.0 400.8,1100.0 400.8,1120 C400.8,1140.0 378.7,1140.0 378.7,1160 C378.7,1180.0 377.3,1180.0 377.3,1200 C377.3,1220.0 397.3,1220.0 397.3,1240 C397.3,1260.0 427.4,1260.0 427.4,1280 C427.4,1300.0 450.4,1300.0 450.4,1320 C450.4,1340.0 453.3,1340.0 453.3,1360 C453.3,1380.0 434.4,1380.0 434.4,1400 C434.4,1420.0 404.5,1420.0 404.5,1440 C404.5,1460.0 380.5,1460.0 380.5,1480 C380.5,1500.0 376.2,1500.0 376.2,1520 C376.2,1540.0 393.9,1540.0 393.9,1560 C393.9,1580.0 423.6,1580.0 423.6,1600 C423.6,1620.0 448.5,1620.0 448.5,1640 C448.5,1660.0 454.3,1660.0 454.3,1680 C454.3,1700.0 437.7,1700.0 437.7,1720 C437.7,1740.0 408.3,1740.0 408.3,1760 C408.3,1780.0 382.6,1780.0 382.6,1800 C382.6,1820.0 375.4,1820.0 375.4,1840 C375.4,1860.0 390.7,1860.0 390.7,1880 C390.7,1900.0 419.8,1900.0 419.8,1920 C419.8,1940.0 446.2,1940.0 446.2,1960 C446.2,1980.0 454.8,1980.0 454.8,2000"/>
-  </svg>
-</div>
+<canvas id="wtBackdrop" aria-hidden="true"></canvas>
 
 <header class="nav">
   <a class="brand" href="#top">
@@ -1322,4 +1309,180 @@
 })();
 </script>
 
+<script>
+/* Wavetrap backdrop: light ribbons from the logo tag, with a sine-to-square "trap" every 12 s.
+   Themes: Daylight (copper on cream) and Purple Night (logo palette). */
+(function(){
+  var root=document.documentElement;
+  var cvs=document.getElementById('wtBackdrop');
+  var meta=document.querySelector('meta[name="theme-color"]');
+  var ctx=cvs&&cvs.getContext?cvs.getContext('2d'):null;
+
+  var small=window.matchMedia('(max-width: 700px)');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var darkPref=window.matchMedia('(prefers-color-scheme: dark)');
+
+  var DEF={night:0.6, day:1};          // intensities approved by Alam
+  var META={night:'#0d0620', day:'#faf6ef'};
+  function themeNow(){return root.getAttribute('data-theme')==='dark'?'night':'day';}
+  var mode=themeNow();
+  var I=DEF[mode];
+
+  var PAL={
+    night:{bg0:'#06021a',bg1:'#1f0d44',bg2:'74,29,120',glow:'255,64,146',mid:'255,140,200',core:'255,255,255',ember:'255,96,150',bokeh:'150,128,255',comp:'lighter'},
+    day:{bg0:'#faf6ef',bg1:'#f5ebdd',bg2:'236,206,170',glow:'193,101,31',mid:'193,101,31',core:'154,78,23',ember:'193,101,31',bokeh:'193,101,31',comp:'source-over'}
+  };
+  var RIB=[
+    {y:.64,amp:.11,k:1.5,speed:.20,phase:0,  n:4,gap:8,tilt:-.12},
+    {y:.36,amp:.07,k:2.2,speed:-.13,phase:2.1,n:3,gap:6,tilt:.08},
+    {y:.84,amp:.05,k:3.0,speed:.27,phase:4.2,n:3,gap:5,tilt:0}
+  ];
+  var CYCLE=12, W=0, H=0, DPR=1, t=4, last=0, embers=[], bokeh=[];
+
+  function rand(a,b){return a+Math.random()*(b-a);}
+  function smooth(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
+
+  function build(){
+    var ne=small.matches?36:80; embers=[];
+    for(var i=0;i<ne;i++)embers.push({x:rand(0,W),y:rand(0,H),vy:rand(-22,-7),vx:rand(-4,4),r:rand(.6,1.8),ph:rand(0,6.3)});
+    var nb=small.matches?5:9; bokeh=[];
+    for(var j=0;j<nb;j++)bokeh.push({x:rand(0,W),y:rand(0,H),r:rand(30,120),vx:rand(-5,5),vy:rand(-3,3),a:rand(.4,1)});
+  }
+  function resize(){
+    if(!ctx)return;
+    DPR=Math.min(window.devicePixelRatio||1,small.matches?1.5:2);
+    W=window.innerWidth;H=window.innerHeight;
+    cvs.width=Math.round(W*DPR);cvs.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    build();
+  }
+  function trapAmount(tt){var p=(tt%CYCLE)/CYCLE;return smooth(.55,.64,p)*(1-smooth(.76,.88,p));}
+  function flash(tt){var p=(tt%CYCLE)/CYCLE;return smooth(.53,.59,p)*(1-smooth(.59,.7,p));}
+
+  function waveY(r,ri,s,u,tt,M,trapU){
+    var th=u*r.k*Math.PI*2+r.phase+tt*r.speed+s*.13;
+    var w=Math.sin(th);
+    var m=M*Math.exp(-Math.pow((u-trapU)/.17,2));
+    var sq=Math.tanh(6*w)/Math.tanh(6);
+    var v=w+(sq-w)*m;
+    var base=H*(r.y+r.tilt*(u-.5))+H*.018*Math.sin(tt*.07+ri*1.7);
+    return base+v*r.amp*H*(1-s*.06)+(s-(r.n-1)/2)*r.gap;
+  }
+
+  function draw(tt){
+    if(!ctx||!W)return;
+    var P=PAL[mode], night=mode==='night';
+    var trapU=small.matches?.55:.7, M=trapAmount(tt), F=flash(tt);
+
+    ctx.globalCompositeOperation='source-over';
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,P.bg0);g.addColorStop(1,P.bg1);
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    var rg=ctx.createRadialGradient(W*.72,H*.42,0,W*.72,H*.42,Math.max(W,H)*.7);
+    rg.addColorStop(0,'rgba('+P.bg2+','+(night?.55:.5)*I+')');rg.addColorStop(1,'rgba('+P.bg2+',0)');
+    ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+
+    ctx.globalCompositeOperation=P.comp;
+    for(var b=0;b<bokeh.length;b++){
+      var o=bokeh[b], a=(night?.07:.05)*I*o.a;
+      var bg=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
+      bg.addColorStop(0,'rgba('+P.bokeh+','+a+')');bg.addColorStop(1,'rgba('+P.bokeh+',0)');
+      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.283);ctx.fill();
+    }
+
+    var step=small.matches?10:6;
+    for(var ri=0;ri<RIB.length;ri++){
+      var r=RIB[ri];
+      for(var s=0;s<r.n;s++){
+        ctx.beginPath();
+        for(var x=-20;x<=W+20;x+=step){
+          var y=waveY(r,ri,s,x/W,tt,M,trapU);
+          if(x===-20)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        if(night){
+          ctx.lineWidth=9;ctx.strokeStyle='rgba('+P.glow+','+(.05*I)+')';ctx.stroke();
+          ctx.lineWidth=3.2;ctx.strokeStyle='rgba('+P.mid+','+(.14*I)+')';ctx.stroke();
+          ctx.lineWidth=1.1;ctx.strokeStyle='rgba('+P.core+','+(.42*I)+')';ctx.stroke();
+        }else{
+          ctx.lineWidth=6;ctx.strokeStyle='rgba('+P.glow+','+(.045*I)+')';ctx.stroke();
+          ctx.lineWidth=1.1;ctx.strokeStyle='rgba('+P.core+','+(.32*I)+')';ctx.stroke();
+        }
+      }
+      var hu=((tt*.045+ri*.37)%1.3)-.15, hx=hu*W, hy=waveY(r,ri,0,hu,tt,M,trapU), hr=night?26:18;
+      var hg=ctx.createRadialGradient(hx,hy,0,hx,hy,hr);
+      hg.addColorStop(0,'rgba('+P.core+','+(night?.85:.35)*I+')');
+      hg.addColorStop(.25,'rgba('+P.glow+','+(night?.35:.15)*I+')');
+      hg.addColorStop(1,'rgba('+P.glow+',0)');
+      ctx.fillStyle=hg;ctx.beginPath();ctx.arc(hx,hy,hr,0,6.283);ctx.fill();
+    }
+
+    if(F>0.001){
+      var cx=W*trapU, cy=waveY(RIB[0],0,0,trapU,tt,M,trapU), fr=Math.max(W,H)*.35;
+      var fg=ctx.createRadialGradient(cx,cy,0,cx,cy,fr);
+      fg.addColorStop(0,'rgba('+P.core+','+(night?.5:.18)*F*I+')');
+      fg.addColorStop(.2,'rgba('+P.glow+','+(night?.18:.08)*F*I+')');
+      fg.addColorStop(1,'rgba('+P.glow+',0)');
+      ctx.fillStyle=fg;ctx.fillRect(0,0,W,H);
+      if(night){
+        ctx.save();ctx.translate(cx,cy);ctx.rotate(tt*.05);
+        for(var k=0;k<16;k++){
+          ctx.rotate(Math.PI*2/16);
+          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(fr*1.6,-14);ctx.lineTo(fr*1.6,14);ctx.closePath();
+          ctx.fillStyle='rgba(220,200,255,'+(.035*F*I)+')';ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for(var e=0;e<embers.length;e++){
+      var p=embers[e], fl=.5+.5*Math.sin(tt*3+p.ph);
+      ctx.fillStyle='rgba('+P.ember+','+((night?.55:.35)*I*fl)+')';
+      ctx.fillRect(p.x,p.y,p.r,p.r*2.2);
+    }
+    ctx.globalCompositeOperation='source-over';
+  }
+
+  function advance(dt){
+    t+=dt;
+    for(var e=0;e<embers.length;e++){
+      var p=embers[e];p.y+=p.vy*dt;p.x+=p.vx*dt;
+      if(p.y<-10){p.y=H+10;p.x=rand(0,W);}
+    }
+    for(var b=0;b<bokeh.length;b++){
+      var o=bokeh[b];o.x+=o.vx*dt;o.y+=o.vy*dt;
+      if(o.x<-o.r)o.x=W+o.r;if(o.x>W+o.r)o.x=-o.r;
+      if(o.y<-o.r)o.y=H+o.r;if(o.y>H+o.r)o.y=-o.r;
+    }
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(reduce.matches)return;               // still frame for reduced-motion visitors
+    if(!last)last=now;
+    var dt=(now-last)/1000;
+    if(small.matches&&dt<1/31)return;       // ~30 fps on phones to save battery
+    last=now;
+    advance(Math.min(dt,.1));
+    draw(t);
+  }
+
+  function applyTheme(next){
+    mode=next; I=DEF[mode];
+    if(meta)meta.setAttribute('content',META[mode]);
+    draw(t);
+  }
+  // follow the header's light/dark toggle
+  if(window.MutationObserver){
+    new MutationObserver(function(){ if(themeNow()!==mode)applyTheme(themeNow()); })
+      .observe(root,{attributes:true,attributeFilter:['data-theme']});
+  }
+  if(reduce.addEventListener)reduce.addEventListener('change',function(){last=0;draw(t);});
+
+  window.addEventListener('resize',function(){resize();draw(t);});
+  resize();
+  applyTheme(mode);
+  if(ctx)requestAnimationFrame(frame);
+})();
+
+</script>
 </body></html>
