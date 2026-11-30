@@ -1,16 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Wavetrap Productions</title>
 <meta name="theme-color" content="#faf6ef">
-<script>
-(function(){
-  var s=null;
-  try{ s=localStorage.getItem('wt-theme'); }catch(e){}
-  var t=(s==='day'||s==='night')?s:((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'night':'day');
-  document.documentElement.setAttribute('data-theme',t);
-})();
-</script>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340..700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,340..700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&display=swap');
 
   :root{
     color-scheme: light;
@@ -32,11 +24,12 @@
 
   *{box-sizing:border-box;}
   body{
+    position:relative;
     margin:0;
     overflow-x:hidden;
     background:
-      radial-gradient(60% 50% at 15% -10%, var(--glow-a), transparent 60%),
-      radial-gradient(50% 40% at 100% 0%, var(--glow-b), transparent 60%),
+      radial-gradient(60% 50% at 15% -10%, rgba(193,101,31,0.07), transparent 60%),
+      radial-gradient(50% 40% at 100% 0%, rgba(193,101,31,0.05), transparent 60%),
       var(--bg);
     color:var(--ink);
     font-family:"Work Sans", ui-sans-serif, system-ui, sans-serif;
@@ -118,6 +111,9 @@
   }
   h1.headline{ font-size: clamp(1.9rem, 4.4vw, 2.9rem); line-height:1.08; }
   .sub{ color:var(--muted); font-size:1.02rem; max-width:56ch; }
+  .hero-highlights{ list-style:none; margin:2px 0 0; padding:0; display:grid; gap:9px; }
+  .hero-highlights li{ display:flex; align-items:flex-start; gap:9px; color:var(--ink); font-size:0.98rem; font-weight:500; }
+  .hero-highlights li::before{ content:"✓"; color:var(--accent-soft); font-weight:700; flex:none; line-height:1.5; }
   .cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:6px; }
   .btn{
     display:inline-flex; align-items:center; gap:8px;
@@ -127,7 +123,7 @@
     text-decoration:none;
     border:1px solid transparent;
   }
-  .btn-primary{ background:var(--accent); color:var(--on-accent); }
+  .btn-primary{ background:var(--accent); color:#fff8f0; }
   .btn-primary:hover{ background:var(--accent-soft); }
   .btn-ghost{ border-color:var(--line); color:var(--ink); }
   .btn-ghost:hover{ border-color:var(--accent); color:var(--accent-soft); }
@@ -168,9 +164,19 @@
   }
   .price small{ font-size:0.8rem; color:var(--muted); font-weight:400; }
   .svc p{ color:var(--muted); margin:0; font-size:0.94rem; }
+  .svc ul{ list-style:none; margin:0; padding:0; display:grid; gap:7px; }
+  .svc li{ display:flex; align-items:flex-start; gap:8px; color:var(--muted); font-size:0.94rem; }
+  .svc li::before{ content:"•"; color:var(--accent); font-weight:700; flex:none; }
   .svc-foot{ font-size:0.86rem; color:var(--faint); border-top:1px solid var(--line-soft); padding-top:12px; margin-top:4px; }
 
   /* ---- gallery ---- */
+  .room-highlights{ list-style:none; margin:0 0 22px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  @media (max-width:720px){ .room-highlights{ grid-template-columns:1fr; } }
+  .room-highlights li{
+    background:var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding:12px 14px; font-size:0.92rem; color:var(--muted);
+  }
+  .room-highlights li strong{ display:block; color:var(--ink); font-size:0.96rem; margin-bottom:2px; }
   .gallery{
     display:grid;
     grid-template-columns: repeat(4, 1fr);
@@ -186,7 +192,8 @@
   }
 
   /* ---- image rows (mastering suite / facade) ---- */
-  .imgrow-label{ font-family:"IBM Plex Mono",monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-soft); margin: 26px 0 12px; }
+  .imgrow-label{ font-family:"IBM Plex Mono",monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-soft); margin: 26px 0 6px; }
+  .imgrow-caption{ color:var(--muted); font-size:0.92rem; margin:0 0 12px; }
   .imgrow-2{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   .imgrow-2 a{ display:block; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
   .imgrow-2 img{ width:100%; aspect-ratio: 4/3; object-fit:cover; display:block; transition:transform .35s ease; }
@@ -297,7 +304,7 @@
     display:inline-flex; align-items:center; gap:8px;
     padding:14px 22px;
     border-radius:999px;
-    background:var(--accent); color:var(--on-accent);
+    background:var(--accent); color:#fff8f0;
     font-size:0.94rem; font-weight:600;
     border:none; cursor:pointer;
     box-shadow: 0 14px 30px -10px var(--shadow);
@@ -316,7 +323,7 @@
   /* ---- booking modal ---- */
   .booking-overlay{
     position:fixed; inset:0; z-index:80;
-    background:var(--overlay);
+    background:rgba(34,27,20,0.55);
     backdrop-filter: blur(2px);
     display:none;
     align-items:flex-start; justify-content:center;
@@ -331,7 +338,7 @@
     border-radius:18px;
     padding: 26px 24px 28px;
     position:relative;
-    box-shadow: 0 40px 80px -30px var(--modal-shadow);
+    box-shadow: 0 40px 80px -30px rgba(34,27,20,0.35);
     margin-block: 20px;
   }
   .booking-close{
@@ -361,7 +368,7 @@
   .qr-card::before{
     content:"";
     position:absolute; inset:-16px;
-    background: radial-gradient(60% 60% at 50% 40%, var(--qr-glow), transparent 70%);
+    background: radial-gradient(60% 60% at 50% 40%, rgba(193,101,31,0.32), transparent 70%);
     filter: blur(10px);
     z-index:0;
   }
@@ -390,7 +397,7 @@
   .booking-submit{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
     padding:13px 20px; border-radius:999px; border:none; cursor:pointer;
-    background:var(--accent); color:var(--on-accent); font-size:0.96rem; font-weight:600;
+    background:var(--accent); color:#fff8f0; font-size:0.96rem; font-weight:600;
     margin-top:4px; text-decoration:none;
   }
   .booking-submit:hover{ background:var(--accent-soft); }
@@ -440,117 +447,174 @@
   footer a{ text-decoration:none; color:var(--faint); }
   footer a:hover{ color:var(--accent-soft); }
 
-  /* ---- themes: Daylight (default tokens above) and Purple Night ---- */
-  :root{
-    --on-accent:#fff8f0;
-    --glow-a:rgba(193,101,31,0.07);
-    --glow-b:rgba(193,101,31,0.05);
-    --overlay:rgba(34,27,20,0.55);
-    --modal-shadow:rgba(34,27,20,0.35);
-    --qr-glow:rgba(193,101,31,0.32);
-    --error:#a4402c;
-    --scrim:rgba(250,246,239,0.7);
-    --ghost-line:var(--line);
+  /* ---- language toggle ---- */
+  .lang-toggle{
+    position:relative; display:inline-flex; align-items:center; gap:2px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:999px;
+    padding:3px; cursor:pointer; font-family:"IBM Plex Mono", monospace;
+    font-size:0.72rem; font-weight:600; color:var(--faint); user-select:none;
   }
-  html[data-theme="night"]{
-    color-scheme:dark;
-    --bg:#0d0620;
-    --bg-2:#170b2e;
-    --surface:rgba(25,13,50,0.9);
-    --surface-2:#23143f;
-    --ink:#f5effd;
-    --muted:#c9bce2;
-    --faint:#ab9dc8;
-    --accent:#ff6aa6;
-    --accent-soft:#ffa6cd;
-    --on-accent:#1a0a2e;
-    --line:#35255c;
-    --line-soft:#2a1b49;
-    --shadow:rgba(0,0,0,0.55);
-    --glow-a:rgba(255,64,146,0.08);
-    --glow-b:rgba(120,90,255,0.08);
-    --overlay:rgba(6,2,18,0.74);
-    --modal-shadow:rgba(0,0,0,0.6);
-    --qr-glow:rgba(255,64,146,0.35);
-    --error:#ff8f80;
-    --scrim:rgba(10,4,28,0.62);
-    --ghost-line:#56427f;
+  .lang-toggle .lt-opt{ position:relative; z-index:1; padding:6px 11px; border-radius:999px; transition:color .2s ease; }
+  .lang-toggle .lt-thumb{
+    position:absolute; top:3px; left:3px; width:calc(50% - 3px); height:calc(100% - 6px);
+    background:var(--accent); border-radius:999px; transition:transform .25s ease; z-index:0;
   }
-  body{ transition: color .4s ease; }
-  .btn-ghost{ border-color:var(--ghost-line); }
-  .divider{ color:var(--accent); }
-  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+  .lang-toggle[data-lang="pa"] .lt-thumb{ transform:translateX(100%); }
+  .lang-toggle:not([data-lang="pa"]) .lt-opt[data-val="en"]{ color:#fff8f0; }
+  .lang-toggle[data-lang="pa"] .lt-opt[data-val="pa"]{ color:#fff8f0; }
 
-  /* backdrop canvas sits behind everything */
-  #wtBackdrop{ position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; display:block; }
+  /* When Punjabi is active, render everything in a Gurmukhi-friendly face,
+     regardless of each element's usual (Latin-only) font stack. */
+  html[data-lang="pa"] *{ font-family:"Noto Sans Gurmukhi", "Work Sans", sans-serif !important; }
 
-  /* hero, Daylight: feather the banner's top and bottom so the ribbons slide behind it instead of being cut off */
-  .hero-media img{
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 85%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 85%, transparent 100%);
-  }
-  html:not([data-theme="night"]) .brand-logo{ mix-blend-mode:multiply; }
-
-  /* hero, Purple Night: use the same building crop phones already use (it trims the photo's cream side fade)
-     and feather all four edges, so no pale band shows on the dark page */
-  html[data-theme="night"] .hero-media{
-    width:min(100vw, 640px); aspect-ratio:0.88 / 1;
-    margin-left:calc(50% - min(50vw, 320px)); margin-right:0;
-  }
-  html[data-theme="night"] .hero-media img{
-    width:100%; height:100%; object-fit:cover; object-position:center;
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 80%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(to right, transparent 0, #000 17%, #000 83%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 7%, #000 80%, transparent 100%);
-    mask-composite: intersect;
-  }
-  /* keep hero copy crisp over the moving ribbons */
-  .hero-copy{ position:relative; }
-  .hero-copy::before{
-    content:""; position:absolute; inset:-30px -40px; z-index:-1; pointer-events:none;
-    background: radial-gradient(closest-side, var(--scrim), transparent);
-  }
-  /* logo on the dark theme: flip dark lettering to light and drop any light background */
-  html[data-theme="night"] .brand-logo{ filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
-
-  /* theme switch */
-  .nav-end{ display:flex; align-items:center; gap:14px; }
+  /* ---- theme toggle ---- */
+  .nav-controls{ display:flex; align-items:center; gap:8px; }
   .theme-toggle{
-    width:38px; height:38px; flex:none; padding:0;
-    border-radius:999px; border:1px solid var(--ghost-line);
-    background:var(--surface); color:var(--ink);
-    display:inline-flex; align-items:center; justify-content:center; cursor:pointer;
-    transition:border-color .2s ease, color .2s ease;
+    position:relative; display:inline-flex; align-items:center; gap:2px;
+    background:var(--surface-2); border:1px solid var(--line); border-radius:999px;
+    padding:3px; cursor:pointer; color:var(--faint);
   }
-  .theme-toggle:hover{ border-color:var(--accent); color:var(--accent-soft); }
-  .theme-toggle svg{ width:18px; height:18px; display:block; }
-  .theme-toggle .i-sun{ display:none; }
-  html[data-theme="night"] .theme-toggle .i-sun{ display:block; }
-  html[data-theme="night"] .theme-toggle .i-moon{ display:none; }
+  .theme-toggle .tt-opt{ position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:999px; transition:color .2s ease; }
+  .theme-toggle .tt-opt svg{ width:15px; height:15px; }
+  .theme-toggle .tt-thumb{
+    position:absolute; top:3px; left:3px; width:26px; height:26px;
+    background:var(--accent); border-radius:999px; transition:transform .25s ease; z-index:0;
+  }
+  .theme-toggle[data-theme="dark"] .tt-thumb{ transform:translateX(28px); }
+  .theme-toggle:not([data-theme="dark"]) .tt-opt[data-val="light"]{ color:#fff8f0; }
+  .theme-toggle[data-theme="dark"] .tt-opt[data-val="dark"]{ color:#fff8f0; }
+
+  /* the wavy dividers pick up the accent token, so they adapt with the theme */
+  .divider path{ stroke:var(--accent); }
+
+  /* ---- dark theme (deep indigo / magenta, matching the live site) ---- */
+  html[data-theme="dark"]{
+    color-scheme: dark;
+    --bg: #140c28;
+    --bg-2: #1b1040;
+    --surface: #1f1440;
+    --surface-2: #241a4a;
+    --ink: #f5eefc;
+    --muted: #c9bfe0;
+    --faint: #9d8fc0;
+    --accent: #ef5da0;
+    --accent-soft: #ff8cc2;
+    --line: #352a5e;
+    --line-soft: #2a2050;
+    --shadow: rgba(0,0,0,0.55);
+  }
+  html[data-theme="dark"] body{
+    background:
+      radial-gradient(60% 50% at 15% -10%, rgba(239,93,160,0.14), transparent 60%),
+      radial-gradient(50% 40% at 100% 0%, rgba(239,93,160,0.10), transparent 60%),
+      var(--bg);
+  }
+  html[data-theme="dark"] #queryError{ color:#ff8f72 !important; }
+  html[data-theme="dark"] #bookingError{ color:#ff8f72 !important; }
+
+  /* ---- full-page wave field (the flowing background lines) ---- */
+  .wave-field{
+    position:absolute; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+  }
+  .wave-field svg{ width:100%; height:100%; display:block; }
+  .wave-field path{
+    fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linecap:round;
+    opacity:0.3; filter:url(#waveGlow); transition:stroke .2s ease, opacity .2s ease;
+  }
+  html[data-theme="dark"] .wave-field path{ opacity:0.55; stroke-width:1.8; }
 </style>
 
-<canvas id="wtBackdrop" aria-hidden="true"></canvas>
+<div class="wave-field" aria-hidden="true">
+  <svg viewBox="0 0 480 2000" preserveAspectRatio="none">
+    <defs>
+      <filter id="waveGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="4" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <path d="M85.0,0 C85.0,20.0 116.9,20.0 116.9,40 C116.9,60.0 139.0,60.0 139.0,80 C139.0,100.0 144.6,100.0 144.6,120 C144.6,140.0 132.1,140.0 132.1,160 C132.1,180.0 105.1,180.0 105.1,200 C105.1,220.0 72.0,220.0 72.0,240 C72.0,260.0 42.9,260.0 42.9,280 C42.9,300.0 26.6,300.0 26.6,320 C26.6,340.0 28.2,340.0 28.2,360 C28.2,380.0 47.1,380.0 47.1,400 C47.1,420.0 77.6,420.0 77.6,440 C77.6,460.0 110.4,460.0 110.4,480 C110.4,500.0 135.4,500.0 135.4,520 C135.4,540.0 145.0,540.0 145.0,560 C145.0,580.0 136.3,580.0 136.3,600 C136.3,620.0 111.9,620.0 111.9,640 C111.9,660.0 79.3,660.0 79.3,680 C79.3,700.0 48.4,700.0 48.4,720 C48.4,740.0 28.8,740.0 28.8,760 C28.8,780.0 26.2,780.0 26.2,800 C26.2,820.0 41.7,820.0 41.7,840 C41.7,860.0 70.4,860.0 70.4,880 C70.4,900.0 103.5,900.0 103.5,920 C103.5,940.0 131.0,940.0 131.0,960 C131.0,980.0 144.4,980.0 144.4,1000 C144.4,1020.0 139.7,1020.0 139.7,1040 C139.7,1060.0 118.3,1060.0 118.3,1080 C118.3,1100.0 86.7,1100.0 86.7,1120 C86.7,1140.0 54.6,1140.0 54.6,1160 C54.6,1180.0 31.7,1180.0 31.7,1200 C31.7,1220.0 25.2,1220.0 25.2,1240 C25.2,1260.0 36.9,1260.0 36.9,1280 C36.9,1300.0 63.3,1300.0 63.3,1320 C63.3,1340.0 96.4,1340.0 96.4,1360 C96.4,1380.0 125.9,1380.0 125.9,1400 C125.9,1420.0 143.0,1420.0 143.0,1440 C143.0,1460.0 142.3,1460.0 142.3,1480 C142.3,1500.0 124.2,1500.0 124.2,1520 C124.2,1540.0 94.0,1540.0 94.0,1560 C94.0,1580.0 61.1,1580.0 61.1,1600 C61.1,1620.0 35.5,1620.0 35.5,1640 C35.5,1660.0 25.1,1660.0 25.1,1680 C25.1,1700.0 32.9,1700.0 32.9,1720 C32.9,1740.0 56.6,1740.0 56.6,1760 C56.6,1780.0 89.0,1780.0 89.0,1800 C89.0,1820.0 120.2,1820.0 120.2,1840 C120.2,1860.0 140.6,1860.0 140.6,1880 C140.6,1900.0 144.1,1900.0 144.1,1920 C144.1,1940.0 129.5,1940.0 129.5,1960 C129.5,1980.0 101.3,1980.0 101.3,2000"/>
+    <path d="M264.3,0 C264.3,20.0 258.7,20.0 258.7,40 C258.7,60.0 233.6,60.0 233.6,80 C233.6,100.0 200.3,100.0 200.3,120 C200.3,140.0 173.5,140.0 173.5,160 C173.5,180.0 165.2,180.0 165.2,200 C165.2,220.0 179.0,220.0 179.0,240 C179.0,260.0 208.9,260.0 208.9,280 C208.9,300.0 241.4,300.0 241.4,320 C241.4,340.0 262.2,340.0 262.2,360 C262.2,380.0 262.0,380.0 262.0,400 C262.0,420.0 240.9,420.0 240.9,440 C240.9,460.0 208.3,460.0 208.3,480 C208.3,500.0 178.6,500.0 178.6,520 C178.6,540.0 165.1,540.0 165.1,560 C165.1,580.0 173.9,580.0 173.9,600 C173.9,620.0 200.9,620.0 200.9,640 C200.9,660.0 234.2,660.0 234.2,680 C234.2,700.0 258.9,700.0 258.9,720 C258.9,740.0 264.2,740.0 264.2,760 C264.2,780.0 247.5,780.0 247.5,800 C247.5,820.0 216.4,820.0 216.4,840 C216.4,860.0 184.7,860.0 184.7,880 C184.7,900.0 166.4,900.0 166.4,920 C166.4,940.0 169.8,940.0 169.8,960 C169.8,980.0 193.3,980.0 193.3,1000 C193.3,1020.0 226.4,1020.0 226.4,1040 C226.4,1060.0 254.5,1060.0 254.5,1080 C254.5,1100.0 265.0,1100.0 265.0,1120 C265.0,1140.0 253.3,1140.0 253.3,1160 C253.3,1180.0 224.5,1180.0 224.5,1200 C224.5,1220.0 191.5,1220.0 191.5,1240 C191.5,1260.0 169.0,1260.0 169.0,1280 C169.0,1300.0 166.9,1300.0 166.9,1320 C166.9,1340.0 186.2,1340.0 186.2,1360 C186.2,1380.0 218.4,1380.0 218.4,1400 C218.4,1420.0 249.0,1420.0 249.0,1440 C249.0,1460.0 264.5,1460.0 264.5,1480 C264.5,1500.0 258.0,1500.0 258.0,1520 C258.0,1540.0 232.3,1540.0 232.3,1560 C232.3,1580.0 199.0,1580.0 199.0,1600 C199.0,1620.0 172.8,1620.0 172.8,1640 C172.8,1660.0 165.3,1660.0 165.3,1680 C165.3,1700.0 180.0,1700.0 180.0,1720 C180.0,1740.0 210.2,1740.0 210.2,1760 C210.2,1780.0 242.6,1780.0 242.6,1800 C242.6,1820.0 262.7,1820.0 262.7,1840 C262.7,1860.0 261.6,1860.0 261.6,1880 C261.6,1900.0 239.7,1900.0 239.7,1920 C239.7,1940.0 206.9,1940.0 206.9,1960 C206.9,1980.0 177.7,1980.0 177.7,2000"/>
+    <path d="M366.1,0 C366.1,20.0 336.2,20.0 336.2,40 C336.2,60.0 305.0,60.0 305.0,80 C305.0,100.0 278.9,100.0 278.9,120 C278.9,140.0 263.1,140.0 263.1,160 C263.1,180.0 260.8,180.0 260.8,200 C260.8,220.0 272.5,220.0 272.5,240 C272.5,260.0 295.8,260.0 295.8,280 C295.8,300.0 326.0,300.0 326.0,320 C326.0,340.0 357.1,340.0 357.1,360 C357.1,380.0 382.6,380.0 382.6,400 C382.6,420.0 397.5,420.0 397.5,440 C397.5,460.0 398.8,460.0 398.8,480 C398.8,500.0 386.2,500.0 386.2,520 C386.2,540.0 362.2,540.0 362.2,560 C362.2,580.0 331.7,580.0 331.7,600 C331.7,620.0 300.9,620.0 300.9,640 C300.9,660.0 276.0,660.0 276.0,680 C276.0,700.0 261.9,700.0 261.9,720 C261.9,740.0 261.7,740.0 261.7,760 C261.7,780.0 275.2,780.0 275.2,800 C275.2,820.0 299.8,820.0 299.8,840 C299.8,860.0 330.5,860.0 330.5,880 C330.5,900.0 361.1,900.0 361.1,920 C361.1,940.0 385.4,940.0 385.4,960 C385.4,980.0 398.6,980.0 398.6,1000 C398.6,1020.0 397.8,1020.0 397.8,1040 C397.8,1060.0 383.4,1060.0 383.4,1080 C383.4,1100.0 358.2,1100.0 358.2,1120 C358.2,1140.0 327.3,1140.0 327.3,1160 C327.3,1180.0 296.9,1180.0 296.9,1200 C296.9,1220.0 273.3,1220.0 273.3,1240 C273.3,1260.0 261.0,1260.0 261.0,1280 C261.0,1300.0 262.8,1300.0 262.8,1320 C262.8,1340.0 278.1,1340.0 278.1,1360 C278.1,1380.0 303.8,1380.0 303.8,1400 C303.8,1420.0 334.9,1420.0 334.9,1440 C334.9,1460.0 365.0,1460.0 365.0,1480 C365.0,1500.0 388.0,1500.0 388.0,1520 C388.0,1540.0 399.3,1540.0 399.3,1560 C399.3,1580.0 396.6,1580.0 396.6,1600 C396.6,1620.0 380.4,1620.0 380.4,1640 C380.4,1660.0 354.1,1660.0 354.1,1680 C354.1,1700.0 322.9,1700.0 322.9,1720 C322.9,1740.0 293.1,1740.0 293.1,1760 C293.1,1780.0 270.8,1780.0 270.8,1800 C270.8,1820.0 260.4,1820.0 260.4,1840 C260.4,1860.0 264.1,1860.0 264.1,1880 C264.1,1900.0 281.1,1900.0 281.1,1920 C281.1,1940.0 308.0,1940.0 308.0,1960 C308.0,1980.0 339.3,1980.0 339.3,2000"/>
+    <path d="M440.8,0 C440.8,20.0 454.8,20.0 454.8,40 C454.8,60.0 446.2,60.0 446.2,80 C446.2,100.0 419.9,100.0 419.9,120 C419.9,140.0 390.7,140.0 390.7,160 C390.7,180.0 375.4,180.0 375.4,200 C375.4,220.0 382.6,220.0 382.6,240 C382.6,260.0 408.2,260.0 408.2,280 C408.2,300.0 437.7,300.0 437.7,320 C437.7,340.0 454.2,340.0 454.2,360 C454.2,380.0 448.5,380.0 448.5,400 C448.5,420.0 423.7,420.0 423.7,440 C423.7,460.0 393.9,460.0 393.9,480 C393.9,500.0 376.2,500.0 376.2,520 C376.2,540.0 380.5,540.0 380.5,560 C380.5,580.0 404.5,580.0 404.5,600 C404.5,620.0 434.4,620.0 434.4,640 C434.4,660.0 453.3,660.0 453.3,680 C453.3,700.0 450.4,700.0 450.4,720 C450.4,740.0 427.4,740.0 427.4,760 C427.4,780.0 397.3,780.0 397.3,800 C397.3,820.0 377.3,820.0 377.3,840 C377.3,860.0 378.7,860.0 378.7,880 C378.7,900.0 400.8,900.0 400.8,920 C400.8,940.0 431.0,940.0 431.0,960 C431.0,980.0 452.0,980.0 452.0,1000 C452.0,1020.0 452.1,1020.0 452.1,1040 C452.1,1060.0 431.0,1060.0 431.0,1080 C431.0,1100.0 400.8,1100.0 400.8,1120 C400.8,1140.0 378.7,1140.0 378.7,1160 C378.7,1180.0 377.3,1180.0 377.3,1200 C377.3,1220.0 397.3,1220.0 397.3,1240 C397.3,1260.0 427.4,1260.0 427.4,1280 C427.4,1300.0 450.4,1300.0 450.4,1320 C450.4,1340.0 453.3,1340.0 453.3,1360 C453.3,1380.0 434.4,1380.0 434.4,1400 C434.4,1420.0 404.5,1420.0 404.5,1440 C404.5,1460.0 380.5,1460.0 380.5,1480 C380.5,1500.0 376.2,1500.0 376.2,1520 C376.2,1540.0 393.9,1540.0 393.9,1560 C393.9,1580.0 423.6,1580.0 423.6,1600 C423.6,1620.0 448.5,1620.0 448.5,1640 C448.5,1660.0 454.3,1660.0 454.3,1680 C454.3,1700.0 437.7,1700.0 437.7,1720 C437.7,1740.0 408.3,1740.0 408.3,1760 C408.3,1780.0 382.6,1780.0 382.6,1800 C382.6,1820.0 375.4,1820.0 375.4,1840 C375.4,1860.0 390.7,1860.0 390.7,1880 C390.7,1900.0 419.8,1900.0 419.8,1920 C419.8,1940.0 446.2,1940.0 446.2,1960 C446.2,1980.0 454.8,1980.0 454.8,2000"/>
+  </svg>
+</div>
 
 <header class="nav">
   <a class="brand" href="#top">
     <img src="logo-white.png" alt="Wavetrap Productions" class="brand-logo">
   </a>
   <nav class="navlinks">
-    <a href="#services">Services</a>
-    <a href="#room">The Room</a>
-    <a href="#equipment">Equipment</a>
-    <a href="#artists">Artists</a>
-    <a href="#reviews">Reviews</a>
-    <a href="#book">Contact</a>
+    <a href="#services" class="i18n" data-pa="ਸੇਵਾਵਾਂ">Services</a>
+    <a href="#room" class="i18n" data-pa="ਕਮਰਾ">The Room</a>
+    <a href="#equipment" class="i18n" data-pa="ਸਾਜ਼-ਸਮਾਨ">Equipment</a>
+    <a href="#artists" class="i18n" data-pa="ਕਲਾਕਾਰ">Artists</a>
+    <a href="#reviews" class="i18n" data-pa="ਸਮੀਖਿਆਵਾਂ">Reviews</a>
+    <a href="#book" class="i18n" data-pa="ਸੰਪਰਕ">Contact</a>
   </nav>
-  <div class="nav-end">
-    <a class="navphone" href="tel:+919876184969">+91 98761 84969</a>
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to Purple Night">
-      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+  <div class="nav-controls">
+    <button type="button" class="theme-toggle" id="themeToggle" data-theme="light" aria-pressed="false" aria-label="Switch between light and dark theme">
+      <span class="tt-opt" data-val="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></span>
+      <span class="tt-opt" data-val="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></span>
+      <span class="tt-thumb" aria-hidden="true"></span>
+    </button>
+    <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-pressed="false" aria-label="Switch between English and Punjabi">
+      <span class="lt-opt" data-val="en">EN</span>
+      <span class="lt-opt" data-val="pa">ਪੰ</span>
+      <span class="lt-thumb" aria-hidden="true"></span>
     </button>
   </div>
+  <a class="navphone" href="tel:+919876184969">+91 98761 84969</a>
 </header>
+
+<script>
+(function(){
+  var toggle = document.getElementById('langToggle');
+  if(!toggle) return;
+  function apply(lang){
+    toggle.setAttribute('data-lang', lang);
+    toggle.setAttribute('aria-pressed', lang === 'pa');
+    document.documentElement.setAttribute('data-lang', lang);
+    document.querySelectorAll('.i18n').forEach(function(el){
+      if(el.dataset.en === undefined){ el.dataset.en = el.textContent; }
+      el.textContent = (lang === 'pa' ? el.dataset.pa : el.dataset.en) || el.textContent;
+    });
+  }
+  toggle.addEventListener('click', function(){
+    var next = toggle.getAttribute('data-lang') === 'pa' ? 'en' : 'pa';
+    apply(next);
+    try{ localStorage.setItem('wt-lang', next); }catch(e){}
+  });
+  var savedLang = null;
+  try{ savedLang = localStorage.getItem('wt-lang'); }catch(e){}
+  if(savedLang === 'pa'){ apply('pa'); }
+})();
+</script>
+
+<script>
+(function(){
+  var themeToggle = document.getElementById('themeToggle');
+  if(!themeToggle) return;
+  function applyTheme(theme){
+    themeToggle.setAttribute('data-theme', theme);
+    themeToggle.setAttribute('aria-pressed', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+  themeToggle.addEventListener('click', function(){
+    var next = themeToggle.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try{ localStorage.setItem('wt-theme2', next); }catch(e){}
+  });
+  var savedTheme = null;
+  try{ savedTheme = localStorage.getItem('wt-theme2'); }catch(e){}
+  if(savedTheme !== 'light' && savedTheme !== 'dark'){
+    savedTheme = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  applyTheme(savedTheme);
+})();
+</script>
 
 <main id="top">
   <section class="hero">
@@ -558,12 +622,17 @@
       <img src="hero-elevation.png" alt="Wavetrap Studios' building in Ludhiana, the vertical WAVETRAP signage on its corner, fading into the page at the edges">
     </div>
     <div class="hero-copy">
-      <div class="eyebrow">Ludhiana, Punjab — Since 2013</div>
-      <h1 class="headline">Music production at its finest.</h1>
-      <p class="sub">Wavetrap records, mixes, and masters music, and lends the same ear to sound for film — on equipment we've chosen and trust completely, at prices that stay honest, in a studio built to last.</p>
+      <div class="eyebrow i18n" data-pa="ਲੁਧਿਆਣਾ, ਪੰਜਾਬ — 2013 ਤੋਂ">Ludhiana, Punjab — Since 2013</div>
+      <h1 class="headline i18n" data-pa="ਸਰਵੋਤਮ ਸੰਗੀਤ ਨਿਰਮਾਣ।">Music production at its finest.</h1>
+      <p class="sub i18n" data-pa="ਆਪਣਾ ਅਗਲਾ ਗੀਤ ਰਿਕਾਰਡ, ਮਿਕਸ ਜਾਂ ਮਾਸਟਰ ਕਰਵਾਓ — ਜਾਂ ਆਪਣੀ ਫ਼ਿਲਮ ਲਈ ਪੇਸ਼ੇਵਰ ਸਾਊਂਡ ਲਵੋ। ਇੱਕ ਕਮਰਾ, ਇੱਕ ਇੰਜੀਨੀਅਰ, ਕੰਮ ਪੱਕਾ।">Record, mix, or master your next track — or get professional sound for your film. One room, one engineer, done right.</p>
+      <ul class="hero-highlights">
+        <li class="i18n" data-pa="ਪੂਰਾ ਐਨਾਲਾਗ SSL ਰਿਕਾਰਡਿੰਗ ਕੰਸੋਲ">Full analog SSL recording console</li>
+        <li class="i18n" data-pa="ਪੰਜਾਬ ਦੇ ਚੋਟੀ ਦੇ ਗਾਇਕਾਂ ਤੇ ਕਲਾਕਾਰਾਂ ਦਾ ਭਰੋਸਾ">Trusted by Punjab's top singers &amp; actors</li>
+        <li class="i18n" data-pa="ਸਾਦੀ, ਇਮਾਨਦਾਰ ਕੀਮਤ — ਕੋਈ ਲੁਕਵੀਂ ਗੱਲ ਨਹੀਂ">Simple, honest pricing — no surprises</li>
+      </ul>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#book" data-open-booking="1">Book a Session</a>
-        <a class="btn btn-ghost" href="tel:+919876184969">Call the Studio</a>
+        <a class="btn btn-primary i18n" data-pa="ਸੈਸ਼ਨ ਬੁੱਕ ਕਰੋ" href="#book" data-open-booking="1">Book a Session</a>
+        <a class="btn btn-ghost i18n" data-pa="ਸਟੂਡੀਓ ਨੂੰ ਕਾਲ ਕਰੋ" href="tel:+919876184969">Call the Studio</a>
       </div>
     </div>
   </section>
@@ -571,76 +640,105 @@
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <section class="section" id="services">
     <div class="section-head">
-      <div class="kicker">Our Services</div>
-      <h2>What We Offer</h2>
-      <p>Bring a finished idea or the barest sketch of one — the room, the signal chain, and an engineer's ear come with either way.</p>
+      <div class="kicker i18n" data-pa="ਸਾਡੀਆਂ ਸੇਵਾਵਾਂ">Our Services</div>
+      <h2 class="i18n" data-pa="ਅਸੀਂ ਕੀ ਪੇਸ਼ ਕਰਦੇ ਹਾਂ">What We Offer</h2>
+      <p class="i18n" data-pa="ਹੇਠਾਂ ਆਪਣੀ ਲੋੜ ਚੁਣੋ — ਹਰ ਸੈਸ਼ਨ ਨਾਲ ਪੂਰਾ ਕਮਰਾ ਤੇ ਤਜਰਬੇਕਾਰ ਇੰਜੀਨੀਅਰ ਮਿਲਦਾ ਹੈ।">Pick what you need below — every session comes with the full room and an engineer who knows it inside out.</p>
     </div>
     <div class="services">
       <div class="svc">
-        <div class="tag">Recording</div>
-        <h3>Recording</h3>
-        <div class="price">₹2,500 <small>/ hour</small></div>
-        <p>Booked by the hour, with the full console, our microphone selection, and the room itself — for vocals, instruments, or sound work for film.</p>
-        <div class="svc-foot">Your recordings leave with you the same day.</div>
+        <div class="tag i18n" data-pa="ਰਿਕਾਰਡਿੰਗ">Recording</div>
+        <h3 class="i18n" data-pa="ਰਿਕਾਰਡਿੰਗ">Recording</h3>
+        <div class="price">₹2,500 <small class="i18n" data-pa="/ ਘੰਟਾ">/ hour</small></div>
+        <ul>
+          <li class="i18n" data-pa="ਸਿਰਫ਼ ਬੁੱਕ ਕੀਤੇ ਘੰਟਿਆਂ ਦਾ ਭੁਗਤਾਨ ਕਰੋ">Pay only for the hours you book</li>
+          <li class="i18n" data-pa="ਪੂਰਾ ਕੰਸੋਲ, ਮਾਈਕ ਤੇ ਕਮਰਾ ਸ਼ਾਮਲ">Full console, mics &amp; room included</li>
+          <li class="i18n" data-pa="ਗਾਇਕੀ, ਸਾਜ਼ਾਂ ਜਾਂ ਫ਼ਿਲਮ ਸਾਊਂਡ ਲਈ ਵਧੀਆ">Great for vocals, instruments, or film sound</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਤੁਹਾਡੀ ਰਿਕਾਰਡਿੰਗ ਉਸੇ ਦਿਨ ਤੁਹਾਡੇ ਨਾਲ ਜਾਂਦੀ ਹੈ।">Your recordings leave with you the same day.</div>
       </div>
       <div class="svc">
-        <div class="tag">Mastering</div>
-        <h3>Stereo Mastering</h3>
-        <div class="price">₹5,000 <small>/ track</small></div>
-        <p>A finished mix, refined for loudness, tonal balance, and translation — ready for release, wherever you intend to put it out.</p>
-        <div class="svc-foot">Price depends on the track, and on how quickly you need it back.</div>
+        <div class="tag i18n" data-pa="ਮਾਸਟਰਿੰਗ">Mastering</div>
+        <h3 class="i18n" data-pa="ਸਟੀਰੀਓ ਮਾਸਟਰਿੰਗ">Stereo Mastering</h3>
+        <div class="price">₹5,000 <small class="i18n" data-pa="/ ਗੀਤ">/ track</small></div>
+        <ul>
+          <li class="i18n" data-pa="ਗੀਤ ਰਿਲੀਜ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਖ਼ਰੀ ਨਿਖਾਰ">The final polish before you release a track</li>
+          <li class="i18n" data-pa="ਹਰ ਥਾਂ ਵਧੀਆ ਲੱਗੇ — ਫ਼ੋਨ, ਕਾਰ, ਸਪੀਕਰ">Sounds great everywhere — phone, car, speakers</li>
+          <li class="i18n" data-pa="ਉਸੇ ਦਿਨ ਰਿਲੀਜ਼ ਲਈ ਤਿਆਰ">Ready to release the same day</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਕੀਮਤ ਗੀਤ ਤੇ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ ਕਿ ਤੁਹਾਨੂੰ ਕਿੰਨੀ ਜਲਦੀ ਚਾਹੀਦਾ ਹੈ।">Price depends on the track, and on how quickly you need it back.</div>
       </div>
       <div class="svc">
-        <div class="tag">Mixing</div>
-        <h3>Mixing</h3>
-        <div class="price">₹20,000 <small>/ track</small></div>
-        <p>Every element in your session balanced, shaped, and brought into focus on the SSL desk — arrangement, tone, and space, resolved into one mix.</p>
-        <div class="svc-foot">Starting price — final quote depends on scope.</div>
+        <div class="tag i18n" data-pa="ਮਿਕਸਿੰਗ">Mixing</div>
+        <h3 class="i18n" data-pa="ਮਿਕਸਿੰਗ">Mixing</h3>
+        <div class="price">₹20,000 <small class="i18n" data-pa="/ ਗੀਤ">/ track</small></div>
+        <ul>
+          <li class="i18n" data-pa="ਹਰ ਟਰੈਕ ਨੂੰ ਇੱਕ ਸਾਫ਼ ਆਵਾਜ਼ ਵਿੱਚ ਮਿਲਾਉਂਦਾ ਹੈ">Blends every track into one clear sound</li>
+          <li class="i18n" data-pa="ਸਾਡੇ SSL ਐਨਾਲਾਗ ਡੈਸਕ 'ਤੇ ਕੀਤਾ ਜਾਂਦਾ ਹੈ">Done on our SSL analog desk</li>
+          <li class="i18n" data-pa="ਗਾਇਕੀ, ਸੰਗੀਤ ਤੇ ਸਾਜ਼, ਪੂਰੀ ਤਰ੍ਹਾਂ ਸੰਤੁਲਿਤ">Vocals, music &amp; instruments, perfectly balanced</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਸ਼ੁਰੂਆਤੀ ਕੀਮਤ — ਅੰਤਿਮ ਕੀਮਤ ਕੰਮ ਦੇ ਆਕਾਰ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ।">Starting price — final quote depends on scope.</div>
       </div>
       <div class="svc">
-        <div class="tag">Post-Production</div>
-        <h3>Audio Post-Production</h3>
-        <div class="price price-text">Pre-production meeting</div>
-        <p>Dialogue editing, ADR, sound design, and mix for film and long-form content, scoped around your project from the outset.</p>
-        <div class="svc-foot">Every project begins with a short pre-production meeting.</div>
+        <div class="tag i18n" data-pa="ਪੋਸਟ-ਪ੍ਰੋਡਕਸ਼ਨ">Post-Production</div>
+        <h3 class="i18n" data-pa="ਆਡੀਓ ਪੋਸਟ-ਪ੍ਰੋਡਕਸ਼ਨ">Audio Post-Production</h3>
+        <div class="price price-text i18n" data-pa="ਪ੍ਰੀ-ਪ੍ਰੋਡਕਸ਼ਨ ਮੀਟਿੰਗ">Pre-production meeting</div>
+        <ul>
+          <li class="i18n" data-pa="ਡਾਇਲਾਗ ਆਡੀਓ ਸਾਫ਼ ਤੇ ਠੀਕ ਕਰਦਾ ਹੈ">Cleans up and fixes dialogue audio</li>
+          <li class="i18n" data-pa="ਸਾਊਂਡ ਇਫੈਕਟਸ ਤੇ ਡਿਜ਼ਾਈਨ ਜੋੜਦਾ ਹੈ">Adds sound effects &amp; design</li>
+          <li class="i18n" data-pa="ਤੁਹਾਡੀ ਫ਼ਿਲਮ ਜਾਂ ਵੀਡੀਓ ਲਈ ਅੰਤਿਮ ਮਿਕਸ">Final mix for your film or video</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਹਰ ਪ੍ਰੋਜੈਕਟ ਇੱਕ ਛੋਟੀ ਪ੍ਰੀ-ਪ੍ਰੋਡਕਸ਼ਨ ਮੀਟਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।">Every project begins with a short pre-production meeting.</div>
       </div>
       <div class="svc">
-        <div class="tag">Surround Sound</div>
-        <h3>Surround Sound Mixing</h3>
-        <div class="price price-text">Pre-production meeting</div>
-        <p>Mixes built for surround and broadcast delivery formats, for film and long-form video work.</p>
-        <div class="svc-foot">Every project begins with a short pre-production meeting.</div>
+        <div class="tag i18n" data-pa="ਸਰਾਊਂਡ ਸਾਊਂਡ">Surround Sound</div>
+        <h3 class="i18n" data-pa="ਸਰਾਊਂਡ ਸਾਊਂਡ ਮਿਕਸਿੰਗ">Surround Sound Mixing</h3>
+        <div class="price price-text i18n" data-pa="ਪ੍ਰੀ-ਪ੍ਰੋਡਕਸ਼ਨ ਮੀਟਿੰਗ">Pre-production meeting</div>
+        <ul>
+          <li class="i18n" data-pa="ਫ਼ਿਲਮ ਤੇ ਟੀਵੀ ਲਈ ਵੱਡੀ, ਸਿਨੇਮਾਈ ਆਵਾਜ਼">Big, cinematic sound for film &amp; TV</li>
+          <li class="i18n" data-pa="ਬ੍ਰਾਡਕਾਸਟਰਾਂ ਦੀ ਲੋੜ ਮੁਤਾਬਕ ਫਾਰਮੈਟ ਵਿੱਚ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ">Delivered in the format broadcasters need</li>
+          <li class="i18n" data-pa="ਲੰਬੇ ਵੀਡੀਓ ਪ੍ਰੋਜੈਕਟਾਂ ਲਈ ਬਣਾਇਆ ਗਿਆ">Built for long-form video projects</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਹਰ ਪ੍ਰੋਜੈਕਟ ਇੱਕ ਛੋਟੀ ਪ੍ਰੀ-ਪ੍ਰੋਡਕਸ਼ਨ ਮੀਟਿੰਗ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।">Every project begins with a short pre-production meeting.</div>
       </div>
       <div class="svc">
-        <div class="tag">Consultancy</div>
-        <h3>Acoustics Consultancy &amp; Design</h3>
-        <div class="price price-text">Consultancy meeting</div>
-        <p>Acoustic design for home theatres, public venues, and professional media, content, and audio production rooms — from treatment planning through to build.</p>
-        <div class="svc-foot">Begins with a consultation to understand the space.</div>
+        <div class="tag i18n" data-pa="ਸਲਾਹ-ਮਸ਼ਵਰਾ">Consultancy</div>
+        <h3 class="i18n" data-pa="ਅਕੂਸਟਿਕਸ ਸਲਾਹ ਤੇ ਡਿਜ਼ਾਈਨ">Acoustics Consultancy &amp; Design</h3>
+        <div class="price price-text i18n" data-pa="ਸਲਾਹ-ਮਸ਼ਵਰਾ ਮੀਟਿੰਗ">Consultancy meeting</div>
+        <ul>
+          <li class="i18n" data-pa="ਕਿਸੇ ਵੀ ਕਮਰੇ ਦੀ ਆਵਾਜ਼ ਬਿਹਤਰ ਬਣਾਉਂਦਾ ਹੈ">Makes any room sound better</li>
+          <li class="i18n" data-pa="ਘਰੇਲੂ ਥੀਏਟਰ, ਸਟੂਡੀਓ ਤੇ ਜਨਤਕ ਥਾਵਾਂ ਲਈ">For home theatres, studios &amp; public spaces</li>
+          <li class="i18n" data-pa="ਅਸੀਂ ਯੋਜਨਾ ਬਣਾਉਣ ਤੇ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਾਂ">We help you plan it, and get it built</li>
+        </ul>
+        <div class="svc-foot i18n" data-pa="ਥਾਂ ਨੂੰ ਸਮਝਣ ਲਈ ਇੱਕ ਸਲਾਹ-ਮਸ਼ਵਰੇ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ।">Begins with a consultation to understand the space.</div>
       </div>
     </div>
-    <div class="field-hint" style="margin-top:14px;">Studio sessions are confirmed with a ₹500 booking fee, credited in full toward your total bill. Mixing, mastering, post-production, surround, and consultancy work is scoped individually — get in touch to discuss your project.</div>
+    <div class="field-hint i18n" style="margin-top:14px;" data-pa="₹500 ਦੀ ਬੁਕਿੰਗ ਫ਼ੀਸ ਤੁਹਾਡਾ ਸੈਸ਼ਨ ਪੱਕਾ ਕਰਦੀ ਹੈ — ਇਹ ਤੁਹਾਡੇ ਬਿੱਲ ਵਿੱਚ ਜੁੜ ਜਾਂਦੀ ਹੈ। ਵੱਡੇ ਪ੍ਰੋਜੈਕਟਾਂ (ਮਿਕਸਿੰਗ, ਮਾਸਟਰਿੰਗ, ਪੋਸਟ-ਪ੍ਰੋਡਕਸ਼ਨ, ਸਰਾਊਂਡ, ਸਲਾਹ-ਮਸ਼ਵਰਾ) ਲਈ ਵੱਖਰਾ ਕੋਟ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ।">A ₹500 booking fee confirms your session — it's counted toward your bill. Bigger projects (mixing, mastering, post-production, surround, consultancy) get a custom quote.</div>
   </section>
 
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <section class="section" id="room">
     <div class="section-head">
-      <div class="kicker">Inside the Studio</div>
-      <h2>Our Rooms</h2>
-      <p>A live room built for tracking, a control room shaped for critical listening, and a booth of its own for solo vocals — three spaces, each treated for what happens inside it.</p>
+      <div class="kicker i18n" data-pa="ਸਟੂਡੀਓ ਦੇ ਅੰਦਰ">Inside the Studio</div>
+      <h2 class="i18n" data-pa="ਸਾਡੇ ਕਮਰੇ">Our Rooms</h2>
+      <p class="i18n" data-pa="ਤਿੰਨ ਕਮਰੇ, ਹਰ ਇੱਕ ਵੱਖਰੇ ਕੰਮ ਲਈ ਬਣਿਆ — ਹੇਠਾਂ ਦੇਖੋ।">Three rooms, each built for a different job — see them below.</p>
     </div>
+    <ul class="room-highlights">
+      <li><strong class="i18n" data-pa="ਲਾਈਵ ਰੂਮ">Live Room</strong><span class="i18n" data-pa="ਪੂਰੇ ਬੈਂਡ ਜਾਂ ਡਰੱਮ ਕਿੱਟ ਲਈ ਥਾਂ">Space for a full band or a drum kit</span></li>
+      <li><strong class="i18n" data-pa="ਵੋਕਲ ਬੂਥ">Vocal Booth</strong><span class="i18n" data-pa="ਸ਼ਾਂਤ ਤੇ ਇਕਾਗਰ, ਇਕੱਲੀ ਗਾਇਕੀ ਲਈ">Quiet and focused, for solo vocals</span></li>
+      <li><strong class="i18n" data-pa="ਕੰਟਰੋਲ ਰੂਮ">Control Room</strong><span class="i18n" data-pa="ਜਿੱਥੇ ਅਸੀਂ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਨੂੰ ਮਿਕਸ ਤੇ ਸੁਆਰਦੇ ਹਾਂ">Where we mix &amp; shape your sound</span></li>
+    </ul>
     <div class="gallery">
       <a href="gallery-control-room.jpg" target="_blank" rel="noopener"><img src="gallery-control-room.jpg" alt="Control room with SSL-style console and monitors"></a>
       <a href="gallery-wavetrap-screen.jpg" target="_blank" rel="noopener"><img src="gallery-wavetrap-screen.jpg" alt="Engineer at the console, Wavetrap Productions mark on screen"></a>
@@ -653,7 +751,8 @@
       <a href="session-guitar_room.jpg" target="_blank" rel="noopener"><img src="session-guitar_room.jpg" alt="Guitar isolation area with the diamond acoustic treatment"></a>
     </div>
 
-    <div class="imgrow-label">Our Mastering Room</div>
+    <div class="imgrow-label i18n" data-pa="ਸਾਡਾ ਮਾਸਟਰਿੰਗ ਰੂਮ">Our Mastering Room</div>
+    <p class="imgrow-caption i18n" data-pa="ਜਿੱਥੇ ਹਰ ਮਿਕਸ ਨੂੰ ਆਖ਼ਰੀ, ਰਿਲੀਜ਼-ਤਿਆਰ ਨਿਖਾਰ ਮਿਲਦਾ ਹੈ।">Where every mix gets its final, release-ready polish.</p>
     <div class="imgrow-2">
       <a href="session-mastering_wall.jpg" target="_blank" rel="noopener"><img src="session-mastering_wall.jpg" alt="Mastering suite monitor wall"></a>
       <a href="session-mastering_desk.jpg" target="_blank" rel="noopener"><img src="session-mastering_desk.jpg" alt="Mastering suite desk with converters and outboard processing"></a>
@@ -663,35 +762,35 @@
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <section class="section" id="equipment">
     <div class="section-head">
-      <div class="kicker">Our Equipment</div>
-      <h2>What We Record and Mix On</h2>
-      <p>Every piece listed here sits in the room, in daily use — the same signal chain your recording will pass through, start to finish.</p>
+      <div class="kicker i18n" data-pa="ਸਾਡਾ ਸਾਜ਼-ਸਮਾਨ">Our Equipment</div>
+      <h2 class="i18n" data-pa="ਅਸੀਂ ਕਿਸ 'ਤੇ ਰਿਕਾਰਡ ਤੇ ਮਿਕਸ ਕਰਦੇ ਹਾਂ">What We Record and Mix On</h2>
+      <p class="i18n" data-pa="ਤੁਹਾਡਾ ਸੈਸ਼ਨ ਜਿਸ ਸਾਜ਼-ਸਮਾਨ 'ਤੇ ਚੱਲਦਾ ਹੈ — ਨਾ ਕਿਰਾਏ 'ਤੇ, ਨਾ ਉਧਾਰ।">The exact gear your session runs on — nothing rented, nothing borrowed.</p>
     </div>
     <div class="rack">
       <div class="rack-row">
-        <div class="rack-label">Console</div>
+        <div class="rack-label i18n" data-pa="ਕੰਸੋਲ">Console</div>
         <div class="rack-value">SSL Super Analog Recording Console</div>
       </div>
       <div class="rack-row">
-        <div class="rack-label">Microphones</div>
+        <div class="rack-label i18n" data-pa="ਮਾਈਕ">Microphones</div>
         <div class="rack-value">Brauner VM1S (stereo tube) <span class="sep">·</span> AKG C414 MKII <span class="sep">·</span> Neumann U87 Ai <span class="sep">·</span> AKG C12 VR (tube)</div>
       </div>
       <div class="rack-row">
-        <div class="rack-label">Preamps</div>
+        <div class="rack-label i18n" data-pa="ਪ੍ਰੀਐਂਪ">Preamps</div>
         <div class="rack-value">SSL AWS <span class="sep">·</span> UAD Apollo Quad <span class="sep">·</span> Neve 1073 DPA <span class="sep">·</span> Avalon 737 VT (tube)</div>
       </div>
       <div class="rack-row">
-        <div class="rack-label">Mastering</div>
+        <div class="rack-label i18n" data-pa="ਮਾਸਟਰਿੰਗ">Mastering</div>
         <div class="rack-value">Hardware mixdown, with analog processing on vintage outboard gear</div>
       </div>
       <div class="rack-row">
-        <div class="rack-label">Mastering Room</div>
+        <div class="rack-label i18n" data-pa="ਮਾਸਟਰਿੰਗ ਰੂਮ">Mastering Room</div>
         <div class="rack-value">Dave Hill Designs Avocet monitor controller <span class="sep">·</span> Prism Sound &amp; Antelope Audio conversion <span class="sep">·</span> Weiss &amp; TC Electronic processing <span class="sep">·</span> Barefoot Sound &amp; Dynaudio monitoring</div>
       </div>
     </div>
@@ -700,15 +799,15 @@
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <section class="section" id="artists">
     <div class="section-head">
-      <div class="kicker">Our Clients</div>
-      <h2>Artists Who Have Recorded With Us</h2>
-      <p>Over the years, this room has hosted a fair share of Punjabi music and cinema — playback singers, Sufi vocalists, comedians, and the composers who write for them.</p>
+      <div class="kicker i18n" data-pa="ਸਾਡੇ ਗਾਹਕ">Our Clients</div>
+      <h2 class="i18n" data-pa="ਸਾਡੇ ਨਾਲ ਰਿਕਾਰਡ ਕਰਨ ਵਾਲੇ ਕਲਾਕਾਰ">Artists Who Have Recorded With Us</h2>
+      <p class="i18n" data-pa="ਪੰਜਾਬ ਦੇ ਕਈ ਮਸ਼ਹੂਰ ਗਾਇਕ, ਕਲਾਕਾਰ ਤੇ ਸੰਗੀਤਕਾਰ ਇੱਥੇ ਰਿਕਾਰਡ ਕਰ ਚੁੱਕੇ ਹਨ।">Some of Punjab's best-known singers, actors &amp; composers have recorded here.</p>
     </div>
     <div class="artist-grid">
       <figure class="artist-card">
@@ -794,26 +893,26 @@
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
   <section class="section" id="reviews">
     <div class="section-head">
-      <div class="kicker">What People Say</div>
-      <h2>4.9 out of 5, from 110 Reviews</h2>
+      <div class="kicker i18n" data-pa="ਲੋਕ ਕੀ ਕਹਿੰਦੇ ਹਨ">What People Say</div>
+      <h2 class="i18n" data-pa="5 ਵਿੱਚੋਂ 4.9, 110 ਸਮੀਖਿਆਵਾਂ ਤੋਂ">4.9 out of 5, from 110 Reviews</h2>
     </div>
     <div class="review-wrap">
       <div class="stat">
         <div class="num">4.9</div>
         <div class="stars">★★★★★</div>
-        <div class="count">110 Google reviews</div>
+        <div class="count i18n" data-pa="110 ਗੂਗਲ ਸਮੀਖਿਆਵਾਂ">110 Google reviews</div>
       </div>
       <div class="quotes">
-        <div class="quote">Great guidance during the session.</div>
-        <div class="quote">Excellent equipment and sound treatment.</div>
-        <div class="quote">A comfortable, creative place to work.</div>
-        <div class="review-note">From client reviews on Google — <a href="https://maps.app.goo.gl/YrzoGaab4yNDVfYC9" target="_blank" rel="noopener">read them all, or leave your own →</a></div>
+        <div class="quote i18n" data-pa="ਸੈਸ਼ਨ ਦੌਰਾਨ ਵਧੀਆ ਮਾਰਗਦਰਸ਼ਨ।">Great guidance during the session.</div>
+        <div class="quote i18n" data-pa="ਸ਼ਾਨਦਾਰ ਸਾਜ਼-ਸਮਾਨ ਤੇ ਸਾਊਂਡ ਟਰੀਟਮੈਂਟ।">Excellent equipment and sound treatment.</div>
+        <div class="quote i18n" data-pa="ਕੰਮ ਕਰਨ ਲਈ ਆਰਾਮਦਾਇਕ, ਰਚਨਾਤਮਕ ਥਾਂ।">A comfortable, creative place to work.</div>
+        <div class="review-note"><span class="i18n" data-pa="ਗਾਹਕਾਂ ਦੀਆਂ ਗੂਗਲ ਸਮੀਖਿਆਵਾਂ ਤੋਂ — ">From client reviews on Google — </span><a href="https://maps.app.goo.gl/YrzoGaab4yNDVfYC9" target="_blank" rel="noopener" class="i18n" data-pa="ਸਭ ਪੜ੍ਹੋ, ਜਾਂ ਆਪਣੀ ਲਿਖੋ →">read them all, or leave your own →</a></div>
       </div>
     </div>
   </section>
@@ -821,7 +920,7 @@
   <div class="divider" aria-hidden="true">
     <svg viewBox="0 0 600 28" preserveAspectRatio="none">
       <path d="M0,14 C25,2 50,2 75,14 C100,26 125,26 150,14 C175,2 200,2 225,14 C250,26 275,26 300,14 L320,14 L320,4 L350,4 L350,24 L380,24 L380,4 L410,4 L410,24 L440,24 L440,14 L600,14"
-        fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        fill="none" stroke="#c1651f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
 
@@ -833,44 +932,44 @@
     </div>
     <div class="book">
       <div>
-        <h2>Get In Touch</h2>
-        <p class="lead">Call, WhatsApp, or send a query below — whichever suits you, we reply promptly.</p>
+        <h2 class="i18n" data-pa="ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ">Get In Touch</h2>
+        <p class="lead i18n" data-pa="ਕਾਲ ਕਰੋ, ਵਟਸਐਪ ਕਰੋ, ਜਾਂ ਹੇਠਾਂ ਸਵਾਲ ਭੇਜੋ — ਜੋ ਤੁਹਾਨੂੰ ਸੌਖਾ ਲੱਗੇ, ਅਸੀਂ ਜਲਦੀ ਜਵਾਬ ਦਿੰਦੇ ਹਾਂ।">Call, WhatsApp, or send a query below — whichever suits you, we reply promptly.</p>
         <div class="infolist">
-          <div><span class="k">Phone</span><a href="tel:+919876184969">+91 98761 84969</a></div>
-          <div><span class="k">Email</span><a href="mailto:wavetrapproductions@gmail.com">wavetrapproductions@gmail.com</a></div>
-          <div><span class="k">Address</span><span>706 New Lajpat Nagar, Ludhiana, Punjab 141001</span></div>
-          <div><span class="k">Hours</span><span>Mon–Fri, 8:00 AM–5:00 PM · Closed Sat–Sun</span></div>
+          <div><span class="k i18n" data-pa="ਫ਼ੋਨ">Phone</span><a href="tel:+919876184969">+91 98761 84969</a></div>
+          <div><span class="k i18n" data-pa="ਈਮੇਲ">Email</span><a href="mailto:wavetrapproductions@gmail.com">wavetrapproductions@gmail.com</a></div>
+          <div><span class="k i18n" data-pa="ਪਤਾ">Address</span><span>706 New Lajpat Nagar, Ludhiana, Punjab 141001</span></div>
+          <div><span class="k i18n" data-pa="ਸਮਾਂ">Hours</span><span class="i18n" data-pa="ਸੋਮ–ਸ਼ੁੱਕਰ, ਸਵੇਰੇ 8:00 – ਸ਼ਾਮ 5:00 · ਸ਼ਨੀ–ਐਤ ਬੰਦ">Mon–Fri, 8:00 AM–5:00 PM · Closed Sat–Sun</span></div>
         </div>
       </div>
       <div class="book-cta">
-        <a class="btn btn-primary" href="#book" data-open-booking="1">Book a Session →</a>
-        <a class="btn btn-ghost" href="https://maps.app.goo.gl/YrzoGaab4yNDVfYC9" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn-primary i18n" data-pa="ਸੈਸ਼ਨ ਬੁੱਕ ਕਰੋ →" href="#book" data-open-booking="1">Book a Session →</a>
+        <a class="btn btn-ghost i18n" data-pa="ਰਸਤਾ ਦੇਖੋ" href="https://maps.app.goo.gl/YrzoGaab4yNDVfYC9" target="_blank" rel="noopener">Get Directions</a>
       </div>
     </div>
 
     <div class="query-card">
-      <h3>Have a Question? Send Us a Query</h3>
-      <p>Fill this in, then send it straight to us on WhatsApp.</p>
+      <h3 class="i18n" data-pa="ਸਵਾਲ ਹੈ? ਸਾਨੂੰ ਪੁੱਛੋ">Have a Question? Send Us a Query</h3>
+      <p class="i18n" data-pa="ਇਹ ਭਰੋ, ਫਿਰ ਸਿੱਧਾ ਵਟਸਐਪ 'ਤੇ ਭੇਜੋ।">Fill this in, then send it straight to us on WhatsApp.</p>
 
       <form id="queryForm" class="booking-form">
         <div class="field-row">
           <div class="field">
-            <label for="qName">Your Name</label>
+            <label for="qName" class="i18n" data-pa="ਤੁਹਾਡਾ ਨਾਂ">Your Name</label>
             <input type="text" id="qName" required>
           </div>
           <div class="field">
-            <label for="qContact">Phone or Email</label>
+            <label for="qContact" class="i18n" data-pa="ਫ਼ੋਨ ਜਾਂ ਈਮੇਲ">Phone or Email</label>
             <input type="text" id="qContact" required>
           </div>
         </div>
         <div class="field">
-          <label for="qMessage">Your Message</label>
+          <label for="qMessage" class="i18n" data-pa="ਤੁਹਾਡਾ ਸੁਨੇਹਾ">Your Message</label>
           <textarea id="qMessage" required placeholder="What would you like to know?"></textarea>
         </div>
         <div class="query-actions">
-          <a href="#" id="querySubmitWa" class="booking-submit" target="_blank" rel="noopener">Send via WhatsApp</a>
+          <a href="#" id="querySubmitWa" class="booking-submit i18n" data-pa="ਵਟਸਐਪ ਰਾਹੀਂ ਭੇਜੋ" target="_blank" rel="noopener">Send via WhatsApp</a>
         </div>
-        <div class="field-hint" id="queryError" style="display:none; color:var(--error); text-align:center;">Please fill in your name, contact, and message first.</div>
+        <div class="field-hint i18n" id="queryError" style="display:none; color:#a4402c; text-align:center;" data-pa="ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਨਾਂ, ਸੰਪਰਕ ਤੇ ਸੁਨੇਹਾ ਭਰੋ।">Please fill in your name, contact, and message first.</div>
       </form>
     </div>
   </section>
@@ -890,7 +989,7 @@
 
 <button type="button" class="book-fab" id="bookFab" aria-haspopup="dialog" aria-controls="bookingOverlay">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-  Book now
+  <span class="i18n" data-pa="ਹੁਣੇ ਬੁੱਕ ਕਰੋ">Book now</span>
 </button>
 
 <div class="booking-overlay" id="bookingOverlay" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
@@ -898,84 +997,84 @@
     <button type="button" class="booking-close" id="bookingClose" aria-label="Close">✕</button>
 
     <div id="bookingFormView">
-      <h3 id="bookingTitle">Request a Session</h3>
-      <p class="booking-sub">Tell us what you have in mind and we'll confirm your time and send the payment details. A ₹500 booking fee secures the slot, credited in full toward your total bill.</p>
+      <h3 id="bookingTitle" class="i18n" data-pa="ਸੈਸ਼ਨ ਲਈ ਬੇਨਤੀ">Request a Session</h3>
+      <p class="booking-sub i18n" data-pa="ਸਾਨੂੰ ਆਪਣੀ ਲੋੜ ਦੱਸੋ — ਅਸੀਂ ਤੁਹਾਡਾ ਸਮਾਂ ਪੱਕਾ ਕਰਾਂਗੇ। ₹500 ਫ਼ੀਸ ਇਸਨੂੰ ਪੱਕਾ ਕਰਦੀ ਹੈ ਤੇ ਤੁਹਾਡੇ ਆਖ਼ਰੀ ਬਿੱਲ ਵਿੱਚ ਜੁੜਦੀ ਹੈ।">Tell us what you need — we'll confirm your slot. A ₹500 fee secures it, and counts toward your final bill.</p>
 
       <div class="booking-steps">
-        <div class="booking-step"><div class="num">1</div><div class="lbl">Send your request on WhatsApp</div></div>
-        <div class="booking-step"><div class="num">2</div><div class="lbl">We confirm your time</div></div>
+        <div class="booking-step"><div class="num">1</div><div class="lbl i18n" data-pa="ਵਟਸਐਪ 'ਤੇ ਆਪਣੀ ਬੇਨਤੀ ਭੇਜੋ">Send your request on WhatsApp</div></div>
+        <div class="booking-step"><div class="num">2</div><div class="lbl i18n" data-pa="ਅਸੀਂ ਤੁਹਾਡਾ ਸਮਾਂ ਪੱਕਾ ਕਰਦੇ ਹਾਂ">We confirm your time</div></div>
         <div class="booking-step">
-          <div class="num">3</div><div class="lbl">Pay ₹500 to confirm<br><span style="color:var(--faint); font-weight:400; font-size:0.82em;">this is part of your bill</span></div>
+          <div class="num">3</div><div class="lbl"><span class="i18n" data-pa="ਪੱਕਾ ਕਰਨ ਲਈ ₹500 ਭਰੋ">Pay ₹500 to confirm</span><br><span style="color:var(--faint); font-weight:400; font-size:0.82em;" class="i18n" data-pa="ਇਹ ਤੁਹਾਡੇ ਬਿੱਲ ਦਾ ਹਿੱਸਾ ਹੈ">this is part of your bill</span></div>
           <a class="qr-card" href="qr-payment.png" target="_blank" rel="noopener" aria-label="Open Wavetrap Productions UPI payment QR code full size">
             <img src="qr-payment.png" alt="Wavetrap Productions UPI payment QR code">
           </a>
-          <div class="qr-caption">Tap to view full size</div>
+          <div class="qr-caption i18n" data-pa="ਪੂਰਾ ਦੇਖਣ ਲਈ ਛੂਹੋ">Tap to view full size</div>
         </div>
       </div>
 
       <form class="booking-form" id="bookingForm">
         <div class="field">
-          <label for="bkType">What Do You Need?</label>
+          <label for="bkType" class="i18n" data-pa="ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ?">What Do You Need?</label>
           <select id="bkType" required>
-            <option value="" disabled selected>Choose a session type</option>
-            <option value="Recording — Vocals">Recording — vocals</option>
-            <option value="Recording — Instrument tracking">Recording — instrument tracking</option>
-            <option value="Mixing project">Mixing project</option>
-            <option value="Mastering project">Mastering project</option>
-            <option value="Film / post-production (ADR, dubbing, etc.)">Film / post-production work (ADR, dubbing, etc.)</option>
-            <option value="Surround sound mixing">Surround sound mixing</option>
-            <option value="Acoustics consultancy / design">Acoustics consultancy &amp; design</option>
+            <option value="" disabled selected class="i18n" data-pa="ਸੈਸ਼ਨ ਦੀ ਕਿਸਮ ਚੁਣੋ">Choose a session type</option>
+            <option value="Recording — Vocals" class="i18n" data-pa="ਰਿਕਾਰਡਿੰਗ — ਗਾਇਕੀ">Recording — vocals</option>
+            <option value="Recording — Instrument tracking" class="i18n" data-pa="ਰਿਕਾਰਡਿੰਗ — ਸਾਜ਼">Recording — instrument tracking</option>
+            <option value="Mixing project" class="i18n" data-pa="ਮਿਕਸਿੰਗ ਪ੍ਰੋਜੈਕਟ">Mixing project</option>
+            <option value="Mastering project" class="i18n" data-pa="ਮਾਸਟਰਿੰਗ ਪ੍ਰੋਜੈਕਟ">Mastering project</option>
+            <option value="Film / post-production (ADR, dubbing, etc.)" class="i18n" data-pa="ਫ਼ਿਲਮ / ਪੋਸਟ-ਪ੍ਰੋਡਕਸ਼ਨ (ADR, ਡਬਿੰਗ, ਆਦਿ)">Film / post-production work (ADR, dubbing, etc.)</option>
+            <option value="Surround sound mixing" class="i18n" data-pa="ਸਰਾਊਂਡ ਸਾਊਂਡ ਮਿਕਸਿੰਗ">Surround sound mixing</option>
+            <option value="Acoustics consultancy / design" class="i18n" data-pa="ਅਕੂਸਟਿਕਸ ਸਲਾਹ / ਡਿਜ਼ਾਈਨ">Acoustics consultancy &amp; design</option>
           </select>
         </div>
 
         <div class="field" id="bkInstrumentField" style="display:none;">
-          <label for="bkInstrument">Which Instrument?</label>
+          <label for="bkInstrument" class="i18n" data-pa="ਕਿਹੜਾ ਸਾਜ਼?">Which Instrument?</label>
           <input type="text" id="bkInstrument" placeholder="e.g. dholak, guitar, flute">
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="bkDate">Preferred Date</label>
+            <label for="bkDate" class="i18n" data-pa="ਮਨਪਸੰਦ ਮਿਤੀ">Preferred Date</label>
             <input type="date" id="bkDate" required>
           </div>
           <div class="field">
-            <label for="bkTime">Preferred Time</label>
+            <label for="bkTime" class="i18n" data-pa="ਮਨਪਸੰਦ ਸਮਾਂ">Preferred Time</label>
             <input type="time" id="bkTime" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="bkDuration">How Many Hours?</label>
+          <label for="bkDuration" class="i18n" data-pa="ਕਿੰਨੇ ਘੰਟੇ?">How Many Hours?</label>
           <input type="number" id="bkDuration" min="1" max="12" step="1" placeholder="e.g. 3">
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label for="bkName">Your Name</label>
+            <label for="bkName" class="i18n" data-pa="ਤੁਹਾਡਾ ਨਾਂ">Your Name</label>
             <input type="text" id="bkName" required>
           </div>
           <div class="field">
-            <label for="bkPhone">Phone</label>
+            <label for="bkPhone" class="i18n" data-pa="ਫ਼ੋਨ">Phone</label>
             <input type="tel" id="bkPhone" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="bkEmail">Email (Optional)</label>
+          <label for="bkEmail" class="i18n" data-pa="ਈਮੇਲ (ਚੋਣਵਾਂ)">Email (Optional)</label>
           <input type="email" id="bkEmail">
         </div>
 
         <div class="field">
-          <label for="bkNotes">Anything Else? (Optional)</label>
+          <label for="bkNotes" class="i18n" data-pa="ਹੋਰ ਕੁਝ? (ਚੋਣਵਾਂ)">Anything Else? (Optional)</label>
           <textarea id="bkNotes" placeholder="Track reference, number of people, special gear, etc."></textarea>
         </div>
 
         <a href="#" id="bookingSubmit" class="booking-submit" target="_blank" rel="noopener">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.24c-.24.68-1.4 1.32-1.93 1.36-.5.05-1.13.07-1.83-.11-.42-.11-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .55.01.18.01.42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.29.75 1.24 1.6 2.01 1.1 1 2.03 1.31 2.31 1.46.28.14.44.12.6-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.68-.17 1.36Z"/></svg>
-          Send Request on WhatsApp
+          <span class="i18n" data-pa="ਵਟਸਐਪ 'ਤੇ ਬੇਨਤੀ ਭੇਜੋ">Send Request on WhatsApp</span>
         </a>
-        <div class="field-hint" id="bookingError" style="display:none; color:var(--error); text-align:center;">Please fill in the highlighted field(s) above before sending.</div>
-        <div class="booking-note">This opens WhatsApp with your message ready to send. Payment is only ever due once we've confirmed your slot.</div>
+        <div class="field-hint i18n" id="bookingError" style="display:none; color:#a4402c; text-align:center;" data-pa="ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਉੱਪਰ ਨਿਸ਼ਾਨਬੱਧ ਖੇਤਰ(ਾਂ) ਨੂੰ ਭਰੋ।">Please fill in the highlighted field(s) above before sending.</div>
+        <div class="booking-note i18n" data-pa="ਇਹ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਨਾਲ ਵਟਸਐਪ ਖੋਲ੍ਹਦਾ ਹੈ, ਭੇਜਣ ਲਈ ਤਿਆਰ। ਭੁਗਤਾਨ ਸਿਰਫ਼ ਉਦੋਂ ਹੀ ਦੇਣਾ ਹੈ ਜਦੋਂ ਅਸੀਂ ਤੁਹਾਡਾ ਸਮਾਂ ਪੱਕਾ ਕਰ ਦਈਏ।">This opens WhatsApp with your message ready to send. Payment is only ever due once we've confirmed your slot.</div>
       </form>
     </div>
 
@@ -1223,185 +1322,4 @@
 })();
 </script>
 
-<script>
-/* Wavetrap backdrop: light ribbons from the logo tag, with a sine-to-square "trap" every 12 s.
-   Themes: Daylight (copper on cream) and Purple Night (logo palette). */
-(function(){
-  var root=document.documentElement;
-  var cvs=document.getElementById('wtBackdrop');
-  var toggle=document.getElementById('themeToggle');
-  var meta=document.querySelector('meta[name="theme-color"]');
-  var ctx=cvs&&cvs.getContext?cvs.getContext('2d'):null;
-
-  var small=window.matchMedia('(max-width: 700px)');
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
-  var darkPref=window.matchMedia('(prefers-color-scheme: dark)');
-
-  var DEF={night:0.6, day:1};          // intensities approved by Alam
-  var META={night:'#0d0620', day:'#faf6ef'};
-  var mode=root.getAttribute('data-theme')==='night'?'night':'day';
-  var I=DEF[mode];
-
-  var PAL={
-    night:{bg0:'#06021a',bg1:'#1f0d44',bg2:'74,29,120',glow:'255,64,146',mid:'255,140,200',core:'255,255,255',ember:'255,96,150',bokeh:'150,128,255',comp:'lighter'},
-    day:{bg0:'#faf6ef',bg1:'#f5ebdd',bg2:'236,206,170',glow:'193,101,31',mid:'193,101,31',core:'154,78,23',ember:'193,101,31',bokeh:'193,101,31',comp:'source-over'}
-  };
-  var RIB=[
-    {y:.64,amp:.11,k:1.5,speed:.20,phase:0,  n:4,gap:8,tilt:-.12},
-    {y:.36,amp:.07,k:2.2,speed:-.13,phase:2.1,n:3,gap:6,tilt:.08},
-    {y:.84,amp:.05,k:3.0,speed:.27,phase:4.2,n:3,gap:5,tilt:0}
-  ];
-  var CYCLE=12, W=0, H=0, DPR=1, t=4, last=0, embers=[], bokeh=[];
-
-  function rand(a,b){return a+Math.random()*(b-a);}
-  function smooth(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);}
-
-  function build(){
-    var ne=small.matches?36:80; embers=[];
-    for(var i=0;i<ne;i++)embers.push({x:rand(0,W),y:rand(0,H),vy:rand(-22,-7),vx:rand(-4,4),r:rand(.6,1.8),ph:rand(0,6.3)});
-    var nb=small.matches?5:9; bokeh=[];
-    for(var j=0;j<nb;j++)bokeh.push({x:rand(0,W),y:rand(0,H),r:rand(30,120),vx:rand(-5,5),vy:rand(-3,3),a:rand(.4,1)});
-  }
-  function resize(){
-    if(!ctx)return;
-    DPR=Math.min(window.devicePixelRatio||1,small.matches?1.5:2);
-    W=window.innerWidth;H=window.innerHeight;
-    cvs.width=Math.round(W*DPR);cvs.height=Math.round(H*DPR);
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    build();
-  }
-  function trapAmount(tt){var p=(tt%CYCLE)/CYCLE;return smooth(.55,.64,p)*(1-smooth(.76,.88,p));}
-  function flash(tt){var p=(tt%CYCLE)/CYCLE;return smooth(.53,.59,p)*(1-smooth(.59,.7,p));}
-
-  function waveY(r,ri,s,u,tt,M,trapU){
-    var th=u*r.k*Math.PI*2+r.phase+tt*r.speed+s*.13;
-    var w=Math.sin(th);
-    var m=M*Math.exp(-Math.pow((u-trapU)/.17,2));
-    var sq=Math.tanh(6*w)/Math.tanh(6);
-    var v=w+(sq-w)*m;
-    var base=H*(r.y+r.tilt*(u-.5))+H*.018*Math.sin(tt*.07+ri*1.7);
-    return base+v*r.amp*H*(1-s*.06)+(s-(r.n-1)/2)*r.gap;
-  }
-
-  function draw(tt){
-    if(!ctx||!W)return;
-    var P=PAL[mode], night=mode==='night';
-    var trapU=small.matches?.55:.7, M=trapAmount(tt), F=flash(tt);
-
-    ctx.globalCompositeOperation='source-over';
-    var g=ctx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,P.bg0);g.addColorStop(1,P.bg1);
-    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    var rg=ctx.createRadialGradient(W*.72,H*.42,0,W*.72,H*.42,Math.max(W,H)*.7);
-    rg.addColorStop(0,'rgba('+P.bg2+','+(night?.55:.5)*I+')');rg.addColorStop(1,'rgba('+P.bg2+',0)');
-    ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
-
-    ctx.globalCompositeOperation=P.comp;
-    for(var b=0;b<bokeh.length;b++){
-      var o=bokeh[b], a=(night?.07:.05)*I*o.a;
-      var bg=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r);
-      bg.addColorStop(0,'rgba('+P.bokeh+','+a+')');bg.addColorStop(1,'rgba('+P.bokeh+',0)');
-      ctx.fillStyle=bg;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,6.283);ctx.fill();
-    }
-
-    var step=small.matches?10:6;
-    for(var ri=0;ri<RIB.length;ri++){
-      var r=RIB[ri];
-      for(var s=0;s<r.n;s++){
-        ctx.beginPath();
-        for(var x=-20;x<=W+20;x+=step){
-          var y=waveY(r,ri,s,x/W,tt,M,trapU);
-          if(x===-20)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-        }
-        if(night){
-          ctx.lineWidth=9;ctx.strokeStyle='rgba('+P.glow+','+(.05*I)+')';ctx.stroke();
-          ctx.lineWidth=3.2;ctx.strokeStyle='rgba('+P.mid+','+(.14*I)+')';ctx.stroke();
-          ctx.lineWidth=1.1;ctx.strokeStyle='rgba('+P.core+','+(.42*I)+')';ctx.stroke();
-        }else{
-          ctx.lineWidth=6;ctx.strokeStyle='rgba('+P.glow+','+(.045*I)+')';ctx.stroke();
-          ctx.lineWidth=1.1;ctx.strokeStyle='rgba('+P.core+','+(.32*I)+')';ctx.stroke();
-        }
-      }
-      var hu=((tt*.045+ri*.37)%1.3)-.15, hx=hu*W, hy=waveY(r,ri,0,hu,tt,M,trapU), hr=night?26:18;
-      var hg=ctx.createRadialGradient(hx,hy,0,hx,hy,hr);
-      hg.addColorStop(0,'rgba('+P.core+','+(night?.85:.35)*I+')');
-      hg.addColorStop(.25,'rgba('+P.glow+','+(night?.35:.15)*I+')');
-      hg.addColorStop(1,'rgba('+P.glow+',0)');
-      ctx.fillStyle=hg;ctx.beginPath();ctx.arc(hx,hy,hr,0,6.283);ctx.fill();
-    }
-
-    if(F>0.001){
-      var cx=W*trapU, cy=waveY(RIB[0],0,0,trapU,tt,M,trapU), fr=Math.max(W,H)*.35;
-      var fg=ctx.createRadialGradient(cx,cy,0,cx,cy,fr);
-      fg.addColorStop(0,'rgba('+P.core+','+(night?.5:.18)*F*I+')');
-      fg.addColorStop(.2,'rgba('+P.glow+','+(night?.18:.08)*F*I+')');
-      fg.addColorStop(1,'rgba('+P.glow+',0)');
-      ctx.fillStyle=fg;ctx.fillRect(0,0,W,H);
-      if(night){
-        ctx.save();ctx.translate(cx,cy);ctx.rotate(tt*.05);
-        for(var k=0;k<16;k++){
-          ctx.rotate(Math.PI*2/16);
-          ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(fr*1.6,-14);ctx.lineTo(fr*1.6,14);ctx.closePath();
-          ctx.fillStyle='rgba(220,200,255,'+(.035*F*I)+')';ctx.fill();
-        }
-        ctx.restore();
-      }
-    }
-
-    for(var e=0;e<embers.length;e++){
-      var p=embers[e], fl=.5+.5*Math.sin(tt*3+p.ph);
-      ctx.fillStyle='rgba('+P.ember+','+((night?.55:.35)*I*fl)+')';
-      ctx.fillRect(p.x,p.y,p.r,p.r*2.2);
-    }
-    ctx.globalCompositeOperation='source-over';
-  }
-
-  function advance(dt){
-    t+=dt;
-    for(var e=0;e<embers.length;e++){
-      var p=embers[e];p.y+=p.vy*dt;p.x+=p.vx*dt;
-      if(p.y<-10){p.y=H+10;p.x=rand(0,W);}
-    }
-    for(var b=0;b<bokeh.length;b++){
-      var o=bokeh[b];o.x+=o.vx*dt;o.y+=o.vy*dt;
-      if(o.x<-o.r)o.x=W+o.r;if(o.x>W+o.r)o.x=-o.r;
-      if(o.y<-o.r)o.y=H+o.r;if(o.y>H+o.r)o.y=-o.r;
-    }
-  }
-
-  function frame(now){
-    requestAnimationFrame(frame);
-    if(reduce.matches)return;               // still frame for reduced-motion visitors
-    if(!last)last=now;
-    var dt=(now-last)/1000;
-    if(small.matches&&dt<1/31)return;       // ~30 fps on phones to save battery
-    last=now;
-    advance(Math.min(dt,.1));
-    draw(t);
-  }
-
-  function applyTheme(next,save){
-    mode=next; I=DEF[mode];
-    root.setAttribute('data-theme',mode);
-    if(meta)meta.setAttribute('content',META[mode]);
-    if(toggle)toggle.setAttribute('aria-label',mode==='night'?'Switch to Daylight':'Switch to Purple Night');
-    if(save){try{localStorage.setItem('wt-theme',mode);}catch(e){}}
-    draw(t);
-  }
-  if(toggle)toggle.addEventListener('click',function(){applyTheme(mode==='night'?'day':'night',true);});
-  function onSystemTheme(){
-    var saved=null;try{saved=localStorage.getItem('wt-theme');}catch(e){}
-    if(saved!=='day'&&saved!=='night')applyTheme(darkPref.matches?'night':'day',false);
-  }
-  if(darkPref.addEventListener)darkPref.addEventListener('change',onSystemTheme);
-  else if(darkPref.addListener)darkPref.addListener(onSystemTheme);
-  if(reduce.addEventListener)reduce.addEventListener('change',function(){last=0;draw(t);});
-
-  window.addEventListener('resize',function(){resize();draw(t);});
-  resize();
-  applyTheme(mode,false);
-  if(ctx)requestAnimationFrame(frame);
-})();
-
-</script>
 </body></html>
